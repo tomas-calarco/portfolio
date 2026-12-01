@@ -68,18 +68,35 @@
   });
 
   /* ---------- Pedido (se guarda en el navegador) ---------- */
-  let pedido = {};
-  try { pedido = JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || {}; } catch { pedido = {}; }
-  // Descarta variedades que ya no estén en el menú.
-  Object.keys(pedido).forEach((id) => { if (!N.menu.some((e) => e.id === id)) delete pedido[id]; });
+  // Cada línea del pedido se guarda como "id|cocción" (ej. "carne-cuchillo|frita"),
+  // así se puede pedir la misma variedad al horno y frita a la vez.
+  const COCCIONES = ["horno", "frita"];
+  const coccionesDe = (emp) => emp.etiquetas.filter((t) => COCCIONES.includes(t));
+  const clave = (emp, coccion) => `${emp.id}|${coccion || ""}`;
+  // Cocción elegida en cada tarjeta (por defecto, la primera que ofrece).
+  const coccionElegida = Object.fromEntries(N.menu.map((e) => [e.id, coccionesDe(e)[0] || ""]));
+
+  let guardado = {};
+  try { guardado = JSON.parse(localStorage.getItem(CLAVE_STORAGE)) || {}; } catch { guardado = {}; }
+  // Pasa pedidos guardados con el formato viejo (sin cocción) y descarta
+  // variedades o cocciones que ya no estén en el menú.
+  const pedido = {};
+  Object.entries(guardado).forEach(([k, cant]) => {
+    const [id, coc] = k.split("|");
+    const emp = N.menu.find((e) => e.id === id);
+    if (!emp) return;
+    const opciones = coccionesDe(emp);
+    const coccion = opciones.includes(coc) ? coc : opciones[0] || "";
+    pedido[clave(emp, coccion)] = (pedido[clave(emp, coccion)] || 0) + cant;
+  });
 
   function guardar() {
     try { localStorage.setItem(CLAVE_STORAGE, JSON.stringify(pedido)); } catch { /* modo privado */ }
   }
 
-  function cambiarCantidad(id, delta) {
-    const nueva = Math.max(0, Math.min(99, (pedido[id] || 0) + delta));
-    if (nueva === 0) delete pedido[id]; else pedido[id] = nueva;
+  function cambiarCantidad(k, delta) {
+    const nueva = Math.max(0, Math.min(99, (pedido[k] || 0) + delta));
+    if (nueva === 0) delete pedido[k]; else pedido[k] = nueva;
     guardar();
     actualizarPedido();
   }
@@ -121,7 +138,19 @@
           <span class="plato__precio">${precio.format(emp.precio)}</span>
         </div>
         <p class="plato__desc"></p>
-        <ul class="plato__etiquetas">${emp.etiquetas.map((t) => `<li class="etiqueta etiqueta--${t}">${ETIQUETAS[t] || t}</li>`).join("")}</ul>
+        <ul class="plato__etiquetas">${emp.etiquetas
+          .filter((t) => !(coccionesDe(emp).length > 1 && COCCIONES.includes(t)))
+          .map((t) => `<li class="etiqueta etiqueta--${t}">${ETIQUETAS[t] || t}</li>`).join("")}</ul>
+        ${coccionesDe(emp).length > 1 ? `
+        <fieldset class="coccion">
+          <legend class="visually-hidden">¿Cómo querés la de ${emp.nombre}?</legend>
+          ${coccionesDe(emp).map((c) => `
+            <label class="coccion__opcion">
+              <input type="radio" name="coccion-${emp.id}" value="${c}" ${coccionElegida[emp.id] === c ? "checked" : ""}>
+              <span>${ETIQUETAS[c]}</span>
+            </label>`).join("")}
+        </fieldset>` : ""}
+        <p class="plato__resumen" hidden></p>
         <div class="contador" role="group">
           <button type="button" class="contador__boton" data-delta="-1">−</button>
           <output class="contador__valor" aria-live="polite">0</output>
@@ -140,12 +169,31 @@
   grilla.addEventListener("click", (e) => {
     const boton = e.target.closest(".contador__boton");
     if (!boton) return;
-    cambiarCantidad(boton.closest(".plato").dataset.id, Number(boton.dataset.delta));
+    const emp = N.menu.find((x) => x.id === boton.closest(".plato").dataset.id);
+    cambiarCantidad(clave(emp, coccionElegida[emp.id]), Number(boton.dataset.delta));
+  });
+
+  // Cambiar entre "Al horno" y "Frita": el contador pasa a mostrar esa cocción.
+  grilla.addEventListener("change", (e) => {
+    if (!e.target.name || !e.target.name.startsWith("coccion-")) return;
+    coccionElegida[e.target.closest(".plato").dataset.id] = e.target.value;
+    actualizarPedido();
   });
 
   /* ---------- Resumen del pedido ---------- */
   function lineasPedido() {
-    return N.menu.filter((e) => pedido[e.id]).map((e) => ({ ...e, cantidad: pedido[e.id] }));
+    const lineas = [];
+    N.menu.forEach((emp) => {
+      const opciones = coccionesDe(emp);
+      (opciones.length ? opciones : [""]).forEach((coccion) => {
+        const cantidad = pedido[clave(emp, coccion)];
+        if (!cantidad) return;
+        // Solo se aclara la cocción si la variedad se puede pedir de las dos formas.
+        const detalle = opciones.length > 1 ? ` (${ETIQUETAS[coccion].toLowerCase()})` : "";
+        lineas.push({ ...emp, clave: clave(emp, coccion), coccion, cantidad, nombre: emp.nombre + detalle });
+      });
+    });
+    return lineas;
   }
 
   function actualizarPedido() {
@@ -155,10 +203,21 @@
 
     // Contadores de las tarjetas
     $$(".plato", grilla).forEach((art) => {
-      const cant = pedido[art.dataset.id] || 0;
+      const emp = N.menu.find((x) => x.id === art.dataset.id);
+      const cant = pedido[clave(emp, coccionElegida[emp.id])] || 0;
       $(".contador__valor", art).textContent = cant;
-      art.classList.toggle("plato--elegido", cant > 0);
       $('[data-delta="-1"]', art).disabled = cant === 0;
+
+      // Lo que ya hay en el pedido de esta variedad (ej. "En tu pedido: 2 al horno · 1 frita")
+      const opciones = coccionesDe(emp);
+      const nombreCoccion = (c, n) => (c === "horno" ? "al horno" : n === 1 ? "frita" : "fritas");
+      const partes = opciones.length > 1
+        ? opciones.filter((c) => pedido[clave(emp, c)]).map((c) => `${pedido[clave(emp, c)]} ${nombreCoccion(c, pedido[clave(emp, c)])}`)
+        : [];
+      const resumen = $(".plato__resumen", art);
+      resumen.hidden = partes.length === 0;
+      resumen.textContent = partes.length ? `En tu pedido: ${partes.join(" · ")}` : "";
+      art.classList.toggle("plato--elegido", lineas.some((l) => l.id === emp.id));
     });
 
     // Lista
@@ -171,7 +230,7 @@
         <button type="button" class="pedido__quitar">Quitar</button>`;
       $(".pedido__nombre", li).textContent = l.nombre;
       $(".pedido__quitar", li).setAttribute("aria-label", `Quitar ${l.nombre} del pedido`);
-      $(".pedido__quitar", li).addEventListener("click", () => cambiarCantidad(l.id, -l.cantidad));
+      $(".pedido__quitar", li).addEventListener("click", () => cambiarCantidad(l.clave, -l.cantidad));
       lista.append(li);
     });
     $("#pedido-vacio").hidden = unidades > 0;
