@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- PLACEHOLDER: nombre real del local en el título y la descripción -->
+  <title>Tienda de empanadas · Empanadas caseras</title>
+  <meta name="description" content="Empanadas caseras al horno y fritas. Mirá el menú, los horarios y hacé tu pedido por WhatsApp.">
+  <meta name="theme-color" content="#c2562b">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥟</text></svg>">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#menu">Saltar al menú</a>
+
+  <header class="header">
+    <nav class="nav contenedor" aria-label="Navegación principal">
+      <a href="#inicio" class="logo" data-nombre>Tienda de empanadas</a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#menu">Menú</a></li>
+        <li><a href="#horarios">Horarios</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#pedido" class="boton boton--chico">Pedir</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="contenedor hero__grilla">
+        <div>
+          <p class="estado" id="estado-hero" hidden></p>
+          <h1 class="hero__titulo">Empanadas caseras, <em>recién salidas del horno</em></h1>
+          <p class="hero__texto" data-eslogan>Empanadas caseras, hechas todos los días con masa propia.</p>
+          <div class="hero__acciones">
+            <a href="#menu" class="boton">Ver el menú</a>
+            <a href="#" class="boton boton--whatsapp" data-whatsapp target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+          <p class="hero__nota" data-envio>Envíos sin cargo hasta 15 cuadras.</p>
+        </div>
+        <!-- PLACEHOLDER: reemplazar la ilustración por una foto real del local o de las empanadas
+             (por ejemplo <img src="img/hero.jpg" alt="Docena de empanadas recién horneadas">) -->
+        <figure class="hero__imagen" aria-hidden="true">
+          <svg viewBox="0 0 320 220" class="empanada-svg">
+            <ellipse cx="160" cy="200" rx="130" ry="12" class="sombra" />
+            <path d="M30 170 Q160 -10 290 170 Z" class="masa" />
+            <path d="M48 160 Q160 20 272 160" class="brillo" />
+            <g class="repulgue">
+              <circle cx="40" cy="170" r="12" /><circle cx="64" cy="172" r="12" /><circle cx="88" cy="173" r="12" />
+              <circle cx="112" cy="174" r="12" /><circle cx="136" cy="174" r="12" /><circle cx="160" cy="174" r="12" />
+              <circle cx="184" cy="174" r="12" /><circle cx="208" cy="174" r="12" /><circle cx="232" cy="173" r="12" />
+              <circle cx="256" cy="172" r="12" /><circle cx="280" cy="170" r="12" />
+            </g>
+            <g class="vapor">
+              <path d="M120 40 q-10 -15 0 -30" /><path d="M160 30 q-10 -15 0 -30" /><path d="M200 40 q-10 -15 0 -30" />
+            </g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- MENÚ -->
+    <section class="seccion contenedor" id="menu">
+      <div class="seccion__cabecera">
+        <h2 class="seccion__titulo">Nuestras empanadas</h2>
+        <p class="seccion__intro">Sumá las que quieras con <strong>+</strong> y mandanos el pedido armado por WhatsApp.
+          <span class="destacado" data-docena></span></p>
+      </div>
+      <div class="filtros" role="tablist" aria-label="Filtrar variedades" id="filtros"></div>
+      <div class="menu-grilla" id="menu-grilla" aria-live="polite">
+        <noscript><p>Activá JavaScript para ver el menú, o escribinos por WhatsApp.</p></noscript>
+      </div>
+    </section>
+
+    <!-- PEDIDO -->
+    <section class="seccion seccion--alt" id="pedido">
+      <div class="contenedor pedido">
+        <div>
+          <h2 class="seccion__titulo">Tu pedido</h2>
+          <ul class="pedido__lista" id="pedido-lista"></ul>
+          <p class="pedido__vacio" id="pedido-vacio">Todavía no sumaste empanadas. <a href="#menu">Elegí del menú</a>.</p>
+          <p class="pedido__total" id="pedido-total" hidden></p>
+        </div>
+        <form class="formulario" id="form-pedido" novalidate>
+          <div class="campo">
+            <label for="nombre">Tu nombre</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+          </div>
+          <fieldset class="campo campo--opciones">
+            <legend>¿Cómo lo querés?</legend>
+            <label><input type="radio" name="modalidad" value="Retiro en el local" checked> Retiro en el local</label>
+            <label><input type="radio" name="modalidad" value="Envío a domicilio"> Envío a domicilio</label>
+          </fieldset>
+          <div class="campo" id="campo-direccion" hidden>
+            <label for="direccion">Dirección de entrega</label>
+            <input type="text" id="direccion" name="direccion" autocomplete="street-address">
+          </div>
+          <div class="campo">
+            <label for="comentarios">Comentarios <span class="opcional">(opcional)</span></label>
+            <textarea id="comentarios" name="comentarios" rows="3" placeholder="Ej.: la de carne frita, paso a las 21 h"></textarea>
+          </div>
+          <button type="submit" class="boton boton--whatsapp boton--ancho">Enviar pedido por WhatsApp</button>
+          <p class="formulario__estado" id="pedido-estado" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- HORARIOS Y UBICACIÓN -->
+    <section class="seccion contenedor info" id="horarios">
+      <div>
+        <h2 class="seccion__titulo">Horarios</h2>
+        <p class="estado" id="estado-horarios" hidden></p>
+        <table class="horarios">
+          <caption class="visually-hidden">Horarios de atención por día</caption>
+          <tbody id="tabla-horarios"></tbody>
+        </table>
+      </div>
+      <div id="ubicacion">
+        <h2 class="seccion__titulo">Dónde estamos</h2>
+        <p class="direccion" data-direccion>Av. Corrientes 1234, CABA</p>
+        <div class="mapa">
+          <iframe id="mapa" title="Mapa con la ubicación del local" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a href="#" class="enlace" id="como-llegar" target="_blank" rel="noopener">Cómo llegar →</a>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="seccion seccion--alt" id="contacto">
+      <div class="contenedor">
+        <h2 class="seccion__titulo">Contacto</h2>
+        <p class="seccion__intro">¿Pedido grande para un evento o un cumpleaños? Escribinos y lo armamos.</p>
+        <ul class="contacto">
+          <li><a href="#" data-whatsapp target="_blank" rel="noopener"><span aria-hidden="true">💬</span> WhatsApp <small data-telefono></small></a></li>
+          <li><a href="#" id="link-telefono"><span aria-hidden="true">📞</span> Llamanos</a></li>
+          <li><a href="#" id="link-email"><span aria-hidden="true">✉️</span> <span data-email></span></a></li>
+          <li><a href="#" id="link-instagram" target="_blank" rel="noopener"><span aria-hidden="true">📷</span> Instagram</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer__contenido">
+      <p>© <span id="anio"></span> <span data-nombre>Tienda de empanadas</span></p>
+      <p class="footer__credito">Sitio hecho por <a href="https://tomas-calarco.github.io/portfolio/" target="_blank" rel="noopener">Tomás Calarco</a></p>
+    </div>
+  </footer>
+
+  <!-- Barra flotante: aparece cuando hay empanadas en el pedido -->
+  <a href="#pedido" class="barra-pedido" id="barra-pedido" hidden>
+    <span id="barra-cantidad"></span>
+    <strong>Ver pedido →</strong>
+  </a>
+
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
