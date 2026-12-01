@@ -1,0 +1,33 @@
+# SAMOT · Parrilla
+
+Sitio de un restaurante ficticio (parrilla premium) hecho con HTML, CSS y JavaScript plano. Es parte del portafolio.
+
+## Qué tiene
+
+- **Portada** con foto a pantalla completa y llamado a reservar.
+- **Nuestra historia**, **lo que más se pide**, **reseñas** y **días y horarios**. Los horarios avisan si el local está abierto ahora.
+- **Carta** en `carta.html`. El botón "Descargar en PDF" abre la impresión con una versión clara, pensada para papel.
+- **Reservas**: el cliente elige cuántas personas (hasta 5), el día y el turno (cada 30 minutos). No se puede reservar para el mismo día.
+
+## Archivos
+
+- `DESIGN.md`: colores, tipografías y componentes. Los estilos siguen estas decisiones.
+- `css/estilos.css`: todos los estilos, incluida la versión para imprimir.
+- `js/datos.js`: contacto, horarios y reglas de reservas. Acá se cambian los datos.
+- `js/main.js`: menú, horarios y botón de PDF.
+- `js/reservas.js`: formulario de reservas.
+
+## Reservas: estado actual
+
+Mientras `URL_SCRIPT_RESERVAS` esté vacía en `js/datos.js`, el formulario funciona en **modo demostración**: valida y muestra la confirmación, pero no guarda nada ni manda mails. El próximo paso es conectarlo a Google Sheets con Apps Script, con un cupo de 3 reservas por turno y un mail de confirmación.
+
+## Datos provisorios
+
+Todo lo marcado con `PLACEHOLDER` es inventado: contacto, horarios, historia, platos, precios y reseñas.
+
+## Fotos
+
+De [Unsplash](https://unsplash.com), con su licencia gratuita:
+
+- [Fuego en parrilla de carbón](https://unsplash.com/photos/q_xW-2ICvfA)
+- [Carne a la parrilla](https://unsplash.com/photos/oyUqUV1Q0Zg)
