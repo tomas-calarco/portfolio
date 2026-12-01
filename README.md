@@ -16,8 +16,8 @@ Abrí `index.html` en el navegador, o usá la extensión **Live Server** de VS C
 
 ## Formulario de contacto
 
-Usa [Formspree](https://formspree.io). Creá un formulario, copiá tu ID y reemplazá
-`TU_ID_DE_FORMSPREE` en `index.html`.
+Usa [Formspree](https://formspree.io): los mensajes llegan por email. El endpoint
+está en el atributo `action` del formulario en `index.html`.
 
 ## Publicar en GitHub Pages
 
