@@ -356,15 +356,16 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 .campo { display: grid; gap: 0.35rem; }
 .campo[hidden] { display: none; }
 .campo label, .campo legend { font-weight: 600; }
-.campo input[type="text"], .campo textarea {
+.campo input[type="text"], .campo textarea, .campo select {
   width: 100%; padding: 0.7rem 0.85rem;
   border: 1px solid var(--borde); border-radius: 10px;
   background: var(--fondo); color: var(--texto); font: inherit;
 }
-.campo input:focus, .campo textarea:focus { outline: 2px solid var(--acento); border-color: transparent; }
+.campo input:focus, .campo textarea:focus, .campo select:focus { outline: 2px solid var(--acento); border-color: transparent; }
 .campo--opciones { border: 0; padding: 0; margin: 0; }
 .campo--opciones label { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer; }
 .campo--opciones input { accent-color: var(--acento); width: 1.1rem; height: 1.1rem; }
+.campo__ayuda { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--texto-suave); }
 .opcional { font-weight: 400; color: var(--texto-suave); }
 .formulario__estado { margin: 0; min-height: 1.5em; font-weight: 600; }
 .formulario__estado.error { color: #a12b14; }

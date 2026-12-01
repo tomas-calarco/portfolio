@@ -246,11 +246,19 @@
   /* ---------- Formulario de pedido → WhatsApp ---------- */
   const form = $("#form-pedido");
   const campoDireccion = $("#campo-direccion");
+  const campoHorario = $("#campo-horario");
   form.addEventListener("change", (e) => {
     if (e.target.name === "modalidad") {
       const envio = e.target.value === "Envío a domicilio";
       campoDireccion.hidden = !envio;
       $("#direccion").required = envio;
+      $("#horario-etiqueta").textContent = envio ? "Horario de entrega" : "Horario de retiro";
+    }
+    if (e.target.name === "cuando") {
+      const elegir = e.target.value === "horario";
+      if (elegir) renderTurnos();
+      campoHorario.hidden = !elegir;
+      actualizarAyudaCuando();
     }
   });
 
@@ -263,11 +271,18 @@
     const modalidad = datos.get("modalidad");
     const direccion = (datos.get("direccion") || "").trim();
     const comentarios = datos.get("comentarios").trim();
+    const elegirHorario = datos.get("cuando") === "horario";
+    const selectHorario = $("#horario");
+    const horario = elegirHorario ? selectHorario.selectedOptions[0]?.dataset.texto : "";
 
     let error = "";
     if (!lineas.length) error = "Sumá al menos una empanada del menú.";
     else if (!nombre) { error = "Contanos tu nombre."; $("#nombre").focus(); }
     else if (modalidad === "Envío a domicilio" && !direccion) { error = "Falta la dirección de entrega."; $("#direccion").focus(); }
+    else if (elegirHorario && !horario) {
+      error = selectHorario.disabled ? "Hoy ya no quedan horarios: elegí \"Lo antes posible\"." : "Elegí un horario.";
+      selectHorario.focus();
+    }
     if (error) { estado.textContent = error; estado.className = "formulario__estado error"; return; }
 
     const total = lineas.reduce((s, l) => s + l.cantidad * l.precio, 0);
@@ -278,6 +293,7 @@
       "",
       `Total estimado: ${precio.format(total)}`,
       `Modalidad: ${modalidad}${direccion && modalidad === "Envío a domicilio" ? ` — ${direccion}` : ""}`,
+      `${modalidad === "Envío a domicilio" ? "Entrega" : "Retiro"}: ${horario || "lo antes posible"}`,
       comentarios ? `Comentarios: ${comentarios}` : "",
     ].filter((linea, i, arr) => linea !== "" || arr[i - 1] !== "").join("\n").trim();
 
@@ -343,7 +359,62 @@
     });
   }
 
+  /* ---------- Turnos para retiro / entrega ---------- */
+  // Arma la lista de horarios posibles, solo para hoy: cada 15 minutos dentro de los
+  // horarios del local. El primer horario de cada turno es 30 minutos después de que
+  // abre, y nunca antes de 30 minutos desde ahora (el tiempo para prepararlo).
+  const PASO_TURNOS = 15;
+  const DEMORA_MINIMA = 30;
+  const formatoHora = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+
+  function calcularTurnos() {
+    const { dia, minutos } = ahoraEnElLocal();
+    const turnos = [];
+    (N.horarios[dia] || []).forEach((t) => {
+      const primero = Math.max(aMinutos(t[0]), minutos) + DEMORA_MINIMA;
+      const desde = Math.ceil(primero / PASO_TURNOS) * PASO_TURNOS;
+      for (let m = desde; m < finTramo(t); m += PASO_TURNOS) turnos.push(m);
+    });
+    return turnos.length ? [{ nombreDia: "Hoy", turnos }] : [];
+  }
+
+  function renderTurnos() {
+    const select = $("#horario");
+    const anterior = select.value;
+    select.innerHTML = "";
+    const grupos = calcularTurnos();
+    // Si hoy ya no quedan horarios, se avisa y solo queda "lo antes posible".
+    select.disabled = grupos.length === 0;
+    if (!grupos.length) {
+      const op = document.createElement("option");
+      op.textContent = "Hoy ya no quedan horarios disponibles";
+      select.append(op);
+    }
+    grupos.forEach(({ nombreDia, turnos }) => {
+      const grupo = document.createElement("optgroup");
+      grupo.label = nombreDia;
+      turnos.forEach((m) => {
+        const op = document.createElement("option");
+        op.value = `${nombreDia}-${m}`;
+        op.textContent = `${nombreDia} ${formatoHora(m)} h`;
+        op.dataset.texto = `${nombreDia.toLowerCase()} a las ${formatoHora(m)} h`;
+        grupo.append(op);
+      });
+      select.append(grupo);
+    });
+    if ([...select.options].some((o) => o.value === anterior)) select.value = anterior;
+  }
+
+  // Aviso si se elige "lo antes posible" con el local cerrado.
+  function actualizarAyudaCuando() {
+    const est = calcularEstado();
+    const ayuda = $("#ayuda-cuando");
+    ayuda.hidden = est.abierto || form.elements.cuando.value === "horario";
+    ayuda.textContent = est.abierto ? "" : `${est.texto.replace("Cerrado ahora · ", "El local está cerrado: ")}. Lo preparamos apenas abra.`;
+  }
+
   renderMenu();
   renderHorarios();
-  setInterval(renderHorarios, 60 * 1000);
+  actualizarAyudaCuando();
+  setInterval(() => { renderHorarios(); actualizarAyudaCuando(); if (!campoHorario.hidden) renderTurnos(); }, 60 * 1000);
 })();

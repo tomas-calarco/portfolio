@@ -178,6 +178,16 @@
             <label for="direccion">Dirección de entrega</label>
             <input type="text" id="direccion" name="direccion" autocomplete="street-address">
           </div>
+          <fieldset class="campo campo--opciones">
+            <legend>¿Para cuándo?</legend>
+            <label><input type="radio" name="cuando" value="ya" checked> Lo antes posible</label>
+            <label><input type="radio" name="cuando" value="horario"> Elegir horario</label>
+            <p class="campo__ayuda" id="ayuda-cuando" hidden></p>
+          </fieldset>
+          <div class="campo" id="campo-horario" hidden>
+            <label for="horario" id="horario-etiqueta">Horario de retiro</label>
+            <select id="horario" name="horario"></select>
+          </div>
           <div class="campo">
             <label for="comentarios">Comentarios <span class="opcional">(opcional)</span></label>
             <textarea id="comentarios" name="comentarios" rows="3" placeholder="Ej.: la de carne frita, paso a las 21 h"></textarea>
