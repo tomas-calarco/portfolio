@@ -69,9 +69,17 @@ function configurar() {
     .setStrikethrough(true)
     .setRanges([hoja.getRange(2, 1, hoja.getMaxRows() - 1, COLUMNAS.length)])
     .build();
+  // Las que ya llegaron (se marcan desde el panel) se ven en verde
+  const formulaLlego = '=$I2="Llegó"';
+  const verde = SpreadsheetApp.newConditionalFormatRule()
+    .whenFormulaSatisfied(formulaLlego)
+    .setFontColor('#2E7D32')
+    .setRanges([hoja.getRange(2, 1, hoja.getMaxRows() - 1, COLUMNAS.length)])
+    .build();
+  const nuestras = [formula, formulaLlego];
   const otras = hoja.getConditionalFormatRules().filter((r) =>
-    !r.getBooleanCondition() || r.getBooleanCondition().getCriteriaValues()[0] !== formula);
-  hoja.setConditionalFormatRules(otras.concat([tachar]));
+    !r.getBooleanCondition() || nuestras.indexOf(r.getBooleanCondition().getCriteriaValues()[0]) === -1);
+  hoja.setConditionalFormatRules(otras.concat([tachar, verde]));
 
   // El código de cancelación no hace falta verlo: se oculta la columna
   hoja.hideColumns(COL['Código']);
@@ -92,7 +100,7 @@ function activarAvisos() {
 // Lista desplegable con los estados posibles de una reserva
 function reglaEstado() {
   return SpreadsheetApp.newDataValidation()
-    .requireValueInList(['Confirmada', 'Cancelada'], true)
+    .requireValueInList(['Confirmada', 'Llegó', 'Cancelada'], true)
     .setAllowInvalid(false)
     .build();
 }
@@ -115,7 +123,7 @@ function doGet(e) {
         personas: reserva.personas,
         nombre: reserva.nombre.split(' ')[0], // solo el nombre de pila
         estado: reserva.estado,
-        pasada: reserva.fecha < hoyTexto(),
+        pasada: reserva.fecha < hoyTexto() || reserva.estado === 'Llegó',
       },
     });
   }
@@ -190,7 +198,7 @@ function cancelarPorCliente(codigo) {
   const reserva = buscarPorCodigo(codigo);
   if (!reserva) return responder({ ok: false, motivo: 'no-existe' });
   if (reserva.estado === 'Cancelada') return responder({ ok: true, yaCancelada: true });
-  if (reserva.fecha < hoyTexto()) return responder({ ok: false, motivo: 'pasada' });
+  if (reserva.fecha < hoyTexto() || reserva.estado === 'Llegó') return responder({ ok: false, motivo: 'pasada' });
 
   // Un cambio hecho por el script no dispara alEditar, así que no se manda el mail dos veces
   hoja().getRange(reserva.fila, COL.Estado).setValue('Cancelada');
