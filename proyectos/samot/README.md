@@ -6,7 +6,7 @@ Sitio de un restaurante ficticio (parrilla premium) hecho con HTML, CSS y JavaSc
 
 - **Portada** con foto a pantalla completa y llamado a reservar.
 - **Nuestra historia**, **lo que más se pide**, **reseñas** y **días y horarios**. Los horarios avisan si el local está abierto ahora.
-- **Carta** en `carta.html`. El botón "Descargar en PDF" abre la impresión con una versión clara, pensada para papel.
+- **Carta** en `carta.html`. El botón "Ver carta en PDF" abre `pdf/carta-samot.pdf` en otra pestaña. Ese PDF se genera desde la versión para imprimir de la carta, así que hay que volver a generarlo cada vez que cambie la carta.
 - **Reservas**: el cliente elige cuántas personas (hasta 5), el día y el turno (cada 30 minutos). No se puede reservar para el mismo día.
 
 ## Archivos
@@ -14,7 +14,8 @@ Sitio de un restaurante ficticio (parrilla premium) hecho con HTML, CSS y JavaSc
 - `DESIGN.md`: colores, tipografías y componentes. Los estilos siguen estas decisiones.
 - `css/estilos.css`: todos los estilos, incluida la versión para imprimir.
 - `js/datos.js`: contacto, horarios y reglas de reservas. Acá se cambian los datos.
-- `js/main.js`: menú, horarios y botón de PDF.
+- `js/main.js`: menú y horarios.
+- `pdf/carta-samot.pdf`: la carta para descargar.
 - `js/reservas.js`: formulario de reservas.
 
 ## Reservas: estado actual

@@ -121,10 +121,3 @@ function mostrarEstadoAbierto() {
   }
   el.textContent = 'Cerrado';
 }
-
-/* ---------- Carta en PDF ---------- */
-const botonPdf = document.getElementById('boton-pdf');
-if (botonPdf) {
-  // Abre el diálogo de impresión: ahí se elige "Guardar como PDF"
-  botonPdf.addEventListener('click', () => window.print());
-}

@@ -686,7 +686,7 @@ fieldset.campo { border: 0; padding: 0; margin: 0; }
 
 /* ---------- Impresión (carta en PDF) ---------- */
 @media print {
-  @page { margin: 16mm 14mm; }
+  @page { size: A4; margin: 12mm 14mm; }
   :root {
     --color-fondo: #F4EEE3;
     --color-superficie: #F4EEE3;
@@ -712,10 +712,13 @@ fieldset.campo { border: 0; padding: 0; margin: 0; }
   .carta__encabezado .etiqueta::before { margin-inline: auto; }
   .carta__encabezado .titulo { max-width: none; font-size: 18pt; }
   .carta__columnas { columns: 2; column-gap: 12mm; }
-  .carta__seccion { break-inside: avoid; margin-bottom: 8mm; }
+  .carta__seccion { break-inside: avoid; margin-bottom: 6mm; }
   .carta__seccion h2 { font-size: 16pt; }
   .plato { break-inside: avoid; }
   .plato__nombre { font-size: 13pt; }
-  .platos { gap: 4mm; }
+  .platos { gap: 3mm; }
+  .carta__seccion h2 { margin-bottom: 4mm; padding-bottom: 2mm; }
+  .plato__desc { line-height: 1.4; }
+  .carta__aclaracion { margin-top: 6mm; text-align: center; max-width: none; }
   a { color: inherit; text-decoration: none; }
 }
