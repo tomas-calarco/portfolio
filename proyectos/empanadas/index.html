@@ -13,7 +13,62 @@
 <body>
   <a class="saltar" href="#menu">Saltar al menú</a>
 
-  <header class="header">
+  <!-- Pantalla de carga: la empanada se abre y sale el nombre. Se muestra una vez por visita
+       (tocándola se saltea). -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__escena">
+      <svg class="intro__empanada" viewBox="0 0 320 240">
+        <defs>
+          <clipPath id="corte-izq"><rect x="0" y="0" width="160.8" height="240" /></clipPath>
+          <clipPath id="corte-der"><rect x="160" y="0" width="160" height="240" /></clipPath>
+          <g id="empanada-entera">
+            <path d="M30 190 Q160 10 290 190 Z" fill="#f2b86b" />
+            <path d="M48 180 Q160 40 272 180" fill="none" stroke="#ffe1b0" stroke-width="6" stroke-linecap="round" opacity="0.7" />
+            <g fill="#d98f3d">
+              <circle cx="40" cy="190" r="12" /><circle cx="64" cy="192" r="12" /><circle cx="88" cy="193" r="12" />
+              <circle cx="112" cy="194" r="12" /><circle cx="136" cy="194" r="12" /><circle cx="160" cy="194" r="12" />
+              <circle cx="184" cy="194" r="12" /><circle cx="208" cy="194" r="12" /><circle cx="232" cy="193" r="12" />
+              <circle cx="256" cy="192" r="12" /><circle cx="280" cy="190" r="12" />
+            </g>
+          </g>
+        </defs>
+        <ellipse cx="160" cy="222" rx="130" ry="10" class="intro__sombra" />
+        <!-- Relleno que queda a la vista cuando se abre -->
+        <g class="intro__relleno">
+          <path d="M78 196 Q160 120 242 196 Z" fill="#e9a456" />
+          <ellipse cx="160" cy="176" rx="58" ry="26" fill="#8a3b1c" />
+          <circle cx="138" cy="170" r="9" fill="#a8502a" /><circle cx="172" cy="162" r="7" fill="#f4e3b5" />
+          <circle cx="185" cy="172" r="8" fill="#6f8f3a" /><circle cx="150" cy="180" r="6" fill="#f4e3b5" />
+          <circle cx="160" cy="150" r="44" fill="url(#brillo-relleno)" />
+          <radialGradient id="brillo-relleno"><stop offset="0" stop-color="#ffc94d" stop-opacity="0.9" /><stop offset="1" stop-color="#ffc94d" stop-opacity="0" /></radialGradient>
+        </g>
+        <g class="intro__mitad intro__mitad--izq"><use href="#empanada-entera" clip-path="url(#corte-izq)" /></g>
+        <g class="intro__mitad intro__mitad--der"><use href="#empanada-entera" clip-path="url(#corte-der)" /></g>
+        <g class="intro__vapor">
+          <path d="M130 120 q-12 -18 0 -36" /><path d="M160 110 q-12 -18 0 -36" /><path d="M190 120 q-12 -18 0 -36" />
+        </g>
+      </svg>
+      <p class="intro__logo" data-nombre>Tienda de empanadas</p>
+    </div>
+  </div>
+  <script>
+    // La pantalla de carga solo aparece la primera vez que se abre la página en la sesión.
+    (function () {
+      var intro = document.getElementById("intro");
+      var reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      try {
+        if (reducir || sessionStorage.getItem("intro-vista")) { intro.remove(); return; }
+        sessionStorage.setItem("intro-vista", "1");
+      } catch (e) { /* sin sessionStorage: se muestra igual */ }
+      document.documentElement.classList.add("con-intro");
+      intro.addEventListener("click", function () {
+        intro.classList.add("intro--saltear");
+        document.documentElement.classList.remove("con-intro");
+      });
+    })();
+  </script>
+
+  <header class="header" id="header">
     <nav class="nav contenedor" aria-label="Navegación principal">
       <a href="#inicio" class="logo" data-nombre>Tienda de empanadas</a>
       <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú">
@@ -24,43 +79,56 @@
         <li><a href="#horarios">Horarios</a></li>
         <li><a href="#ubicacion">Ubicación</a></li>
         <li><a href="#contacto">Contacto</a></li>
-        <li><a href="#pedido" class="boton boton--chico">Pedir</a></li>
       </ul>
+      <a href="#pedido" class="boton boton--chico nav__pedir">Pedir</a>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <div class="contenedor hero__grilla">
-        <div>
-          <p class="estado" id="estado-hero" hidden></p>
-          <h1 class="hero__titulo">Empanadas caseras, <em>recién salidas del horno</em></h1>
-          <p class="hero__texto" data-eslogan>Empanadas caseras, hechas todos los días con masa propia.</p>
-          <div class="hero__acciones">
-            <a href="#menu" class="boton">Ver el menú</a>
-            <a href="#" class="boton boton--whatsapp" data-whatsapp target="_blank" rel="noopener">Pedir por WhatsApp</a>
-          </div>
-          <p class="hero__nota" data-envio>Envíos sin cargo hasta 15 cuadras.</p>
+      <div class="contenedor hero__contenido">
+        <p class="estado estado--hero" id="estado-hero" hidden></p>
+        <h1 class="hero__titulo">Empanadas caseras, <em>recién horneadas.</em></h1>
+        <p class="hero__texto" data-eslogan>Empanadas caseras, hechas todos los días con masa propia.</p>
+        <div class="hero__acciones">
+          <a href="#menu" class="boton boton--claro">Ver el menú</a>
+          <a href="#" class="boton boton--borde" data-whatsapp target="_blank" rel="noopener">Pedir por WhatsApp</a>
         </div>
-        <!-- PLACEHOLDER: reemplazar la ilustración por una foto real del local o de las empanadas
-             (por ejemplo <img src="img/hero.jpg" alt="Docena de empanadas recién horneadas">) -->
-        <figure class="hero__imagen" aria-hidden="true">
-          <svg viewBox="0 0 320 220" class="empanada-svg">
-            <ellipse cx="160" cy="200" rx="130" ry="12" class="sombra" />
-            <path d="M30 170 Q160 -10 290 170 Z" class="masa" />
-            <path d="M48 160 Q160 20 272 160" class="brillo" />
-            <g class="repulgue">
-              <circle cx="40" cy="170" r="12" /><circle cx="64" cy="172" r="12" /><circle cx="88" cy="173" r="12" />
-              <circle cx="112" cy="174" r="12" /><circle cx="136" cy="174" r="12" /><circle cx="160" cy="174" r="12" />
-              <circle cx="184" cy="174" r="12" /><circle cx="208" cy="174" r="12" /><circle cx="232" cy="173" r="12" />
-              <circle cx="256" cy="172" r="12" /><circle cx="280" cy="170" r="12" />
-            </g>
-            <g class="vapor">
-              <path d="M120 40 q-10 -15 0 -30" /><path d="M160 30 q-10 -15 0 -30" /><path d="M200 40 q-10 -15 0 -30" />
-            </g>
-          </svg>
-        </figure>
+      </div>
+
+      <!-- PLACEHOLDER: reemplazar la ilustración por una foto real de una empanada abierta,
+           idealmente PNG con fondo transparente:
+           <img class="hero__foto" src="img/empanada.png" alt="Empanada recién horneada abierta al medio"> -->
+      <figure class="hero__imagen" aria-hidden="true">
+        <svg viewBox="0 0 320 220" class="empanada-svg">
+          <ellipse cx="160" cy="200" rx="130" ry="12" class="sombra" />
+          <path d="M30 170 Q160 -10 290 170 Z" class="masa" />
+          <path d="M48 160 Q160 20 272 160" class="brillo" />
+          <g class="repulgue">
+            <circle cx="40" cy="170" r="12" /><circle cx="64" cy="172" r="12" /><circle cx="88" cy="173" r="12" />
+            <circle cx="112" cy="174" r="12" /><circle cx="136" cy="174" r="12" /><circle cx="160" cy="174" r="12" />
+            <circle cx="184" cy="174" r="12" /><circle cx="208" cy="174" r="12" /><circle cx="232" cy="173" r="12" />
+            <circle cx="256" cy="172" r="12" /><circle cx="280" cy="170" r="12" />
+          </g>
+          <g class="vapor">
+            <path d="M120 40 q-10 -15 0 -30" /><path d="M160 30 q-10 -15 0 -30" /><path d="M200 40 q-10 -15 0 -30" />
+          </g>
+        </svg>
+      </figure>
+
+      <!-- Sello circular que gira -->
+      <div class="sello" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs><path id="circulo-sello" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" /></defs>
+          <text><textPath href="#circulo-sello">HECHAS A MANO ✦ MASA PROPIA ✦ AL HORNO ✦</textPath></text>
+        </svg>
+        <span>🥟</span>
+      </div>
+
+      <!-- Cinta con los sabores (se completa desde datos.js) -->
+      <div class="cinta" aria-hidden="true">
+        <div class="cinta__pista" id="cinta"></div>
       </div>
     </section>
 

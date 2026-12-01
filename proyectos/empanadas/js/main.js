@@ -34,6 +34,24 @@
   $("#mapa").src = `https://www.google.com/maps?q=${lugar}&output=embed`;
   $("#como-llegar").href = `https://www.google.com/maps/dir/?api=1&destination=${lugar}`;
 
+  /* ---------- Cinta de sabores del inicio ---------- */
+  // Se repite la lista dos veces para que el loop no tenga cortes.
+  const cinta = $("#cinta");
+  if (cinta) {
+    const sabores = N.menu.map((e) => e.nombre);
+    [...sabores, ...sabores].forEach((s) => {
+      const span = document.createElement("span");
+      span.textContent = s;
+      cinta.append(span);
+    });
+  }
+
+  /* ---------- Header: transparente sobre el inicio, sólido al bajar ---------- */
+  const header = $("#header");
+  const actualizarHeader = () => header.classList.toggle("header--solido", window.scrollY > 40);
+  actualizarHeader();
+  window.addEventListener("scroll", actualizarHeader, { passive: true });
+
   /* ---------- Menú de navegación en celular ---------- */
   const toggle = $(".nav__toggle");
   const navMenu = $("#nav-menu");
