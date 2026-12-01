@@ -17,10 +17,12 @@ Sitio de un restaurante ficticio (parrilla premium) hecho con HTML, CSS y JavaSc
 - `js/main.js`: menú y horarios.
 - `pdf/carta-samot.pdf`: la carta para descargar.
 - `js/reservas.js`: formulario de reservas.
+- `apps-script/codigo.gs`: script de Google que guarda las reservas en la planilla y manda el mail.
+- `apps-script/guia.md`: cómo configurarlo paso a paso.
 
 ## Reservas: estado actual
 
-Mientras `URL_SCRIPT_RESERVAS` esté vacía en `js/datos.js`, el formulario funciona en **modo demostración**: valida y muestra la confirmación, pero no guarda nada ni manda mails. El próximo paso es conectarlo a Google Sheets con Apps Script, con un cupo de 3 reservas por turno y un mail de confirmación.
+Mientras `URL_SCRIPT_RESERVAS` esté vacía en `js/datos.js`, el formulario funciona en **modo demostración**: valida y muestra la confirmación, pero no guarda nada ni manda mails. Para conectarlo a Google Sheets (cupo de 3 reservas por turno y mail de confirmación), seguí [`apps-script/guia.md`](apps-script/guia.md).
 
 ## Datos provisorios
 

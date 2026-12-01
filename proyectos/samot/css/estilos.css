@@ -511,6 +511,7 @@ a:hover { color: var(--color-bronce-hover); }
 }
 
 .formulario[hidden] { display: none; }
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .formulario {
   display: grid;
   gap: var(--esp-3);

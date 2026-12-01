@@ -184,6 +184,12 @@
             <textarea id="comentarios" name="comentarios" rows="3" placeholder="Alergias, celebraciones, silla para bebé…"></textarea>
           </div>
 
+          <!-- Campo trampa contra robots: las personas no lo ven -->
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio-web">No completar</label>
+            <input type="text" id="sitio-web" name="sitioWeb" tabindex="-1" autocomplete="off">
+          </div>
+
           <div class="formulario__pie">
             <button class="boton boton--principal" type="submit" id="boton-reservar">Confirmar reserva</button>
             <p class="formulario__estado" id="estado-reserva" role="status" aria-live="polite"></p>

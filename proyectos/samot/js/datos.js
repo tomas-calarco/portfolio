@@ -33,4 +33,4 @@ const RESERVAS = {
 // Dirección del script de Google Apps Script (paso 3).
 // Mientras esté vacía, el formulario funciona en modo demostración y no guarda nada.
 // Es una dirección pública, no una clave: no expone la planilla.
-const URL_SCRIPT_RESERVAS = '';
+const URL_SCRIPT_RESERVAS = 'https://script.google.com/macros/s/AKfycbybG0F3R1k1vBqjWR1ZSpU4vuX2nMypn2J5O6ezwoH_Q00Wv2yAZN-s7A7XitGrpVB_VQ/exec';

@@ -227,6 +227,7 @@ form.addEventListener('submit', async (e) => {
     email: form.email.value.trim(),
     telefono: form.telefono.value.trim(),
     comentarios: form.comentarios.value.trim(),
+    sitioWeb: form.sitioWeb.value, // campo trampa: si viene lleno, es un robot
   };
 
   botonReservar.disabled = true;
