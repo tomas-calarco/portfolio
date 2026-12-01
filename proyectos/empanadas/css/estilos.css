@@ -40,6 +40,7 @@ img, svg, iframe { max-width: 100%; display: block; }
 a { color: var(--acento-oscuro); }
 h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 .contenedor { width: min(100% - 2.5rem, var(--ancho-max)); margin-inline: auto; }
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -84,10 +85,14 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 .intro__empanada { width: 100%; overflow: visible; animation: intro-caer 0.6s cubic-bezier(.3, 1.4, .5, 1) both, intro-temblar 0.3s ease-in-out 0.7s; }
 .intro__sombra { fill: rgba(0, 0, 0, 0.35); }
 
-.intro__mitad { transform-box: view-box; transform-origin: 160px 200px; }
+.intro__mitad { transform-box: view-box; transform-origin: 200px 215px; }
 .intro__mitad--izq { animation: intro-abrir-izq 0.7s cubic-bezier(.4, -0.2, .3, 1.3) 1s both; }
 .intro__mitad--der { animation: intro-abrir-der 0.7s cubic-bezier(.4, -0.2, .3, 1.3) 1s both; }
-.intro__relleno { animation: intro-mostrar 0.3s ease 1s both; }
+/* El relleno arranca escondido dentro de la empanada y sube cuando se abre */
+.intro__relleno {
+  transform-box: view-box; transform-origin: 200px 212px;
+  animation: intro-relleno 0.75s cubic-bezier(.3, 1.45, .5, 1) 1.05s both;
+}
 .intro__vapor path {
   fill: none; stroke: var(--crema); stroke-width: 5; stroke-linecap: round;
   animation: intro-vapor 1.2s ease-out 1.3s both;
@@ -108,9 +113,9 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 @keyframes intro-temblar {
   25% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } 75% { transform: rotate(-2deg); }
 }
-@keyframes intro-abrir-izq { to { transform: translateX(-40px) rotate(-26deg); } }
-@keyframes intro-abrir-der { to { transform: translateX(40px) rotate(26deg); } }
-@keyframes intro-mostrar { from { opacity: 0; } }
+@keyframes intro-abrir-izq { to { transform: translateX(-70px) rotate(-30deg); } }
+@keyframes intro-abrir-der { to { transform: translateX(70px) rotate(30deg); } }
+@keyframes intro-relleno { from { transform: scale(0.35, 0.2); } }
 @keyframes intro-vapor {
   from { opacity: 0; transform: translateY(10px); }
   40% { opacity: 0.6; }
@@ -118,7 +123,7 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 }
 @keyframes intro-nombre {
   from { opacity: 0; transform: translate(-50%, 0) scale(0.2); }
-  to { opacity: 1; transform: translate(-50%, -170%) scale(1); }
+  to { opacity: 1; transform: translate(-50%, -200%) scale(1); }
 }
 @keyframes intro-fuera { to { opacity: 0; visibility: hidden; } }
 
@@ -204,7 +209,7 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 .hero__imagen {
   position: relative; z-index: 1;
   width: min(520px, 88vw, 60svh); margin: auto 0 0; padding-top: 1rem;
-  translate: 0 4%;
+  translate: 0 -8%;
 }
 .hero__foto { width: 100%; height: auto; filter: drop-shadow(0 25px 30px rgba(43, 29, 20, 0.4)); }
 
@@ -223,9 +228,6 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 
 .empanada-svg { filter: drop-shadow(0 25px 30px rgba(43, 29, 20, 0.35)); }
 .empanada-svg .sombra { fill: rgba(43, 29, 20, 0.2); }
-.empanada-svg .masa { fill: var(--masa); }
-.empanada-svg .brillo { fill: none; stroke: #ffe1b0; stroke-width: 6; stroke-linecap: round; opacity: 0.7; }
-.empanada-svg .repulgue circle { fill: var(--masa-oscura); }
 .empanada-svg .vapor path { fill: none; stroke: var(--crema); stroke-width: 4; stroke-linecap: round; opacity: 0.35; animation: vapor 3s ease-in-out infinite; }
 .empanada-svg .vapor path:nth-child(2) { animation-delay: 0.6s; }
 .empanada-svg .vapor path:nth-child(3) { animation-delay: 1.2s; }
@@ -236,7 +238,7 @@ h1, h2, h3 { font-family: var(--fuente-titulos); line-height: 1.15; }
 
 /* Cinta de sabores */
 .cinta {
-  position: absolute; z-index: 2; left: -5%; right: -5%; bottom: clamp(1.5rem, 5vh, 3rem);
+  position: absolute; z-index: 2; left: -5%; right: -5%; bottom: clamp(0.75rem, 3vh, 2rem);
   transform: rotate(-3deg);
   padding: 0.85rem 0; overflow: hidden;
   background: var(--hero-oscuro); color: var(--crema);
