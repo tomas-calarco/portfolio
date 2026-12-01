@@ -29,7 +29,15 @@ Con esto, cada reserva del sitio se guarda como una fila en una planilla de tu G
    - Elegí tu cuenta.
    - Si aparece "Google no verificó esta app", tocá **Configuración avanzada** y después **Ir a Reservas SAMOT (no seguro)**. Aparece porque el script lo escribiste vos y no pasó por la revisión de Google; no es un problema.
    - Aceptá los permisos: el script necesita editar tu planilla y mandar mails en tu nombre.
-4. Volvé a la planilla: tiene que haber una hoja **Reservas** con los títulos de las columnas.
+4. Volvé a la planilla: tiene que haber una hoja **Reservas** con los títulos de las columnas. La columna **Código** queda oculta: ahí se guarda el código de cada link de cancelación.
+
+## 4 bis. Activar el mail cuando cancelás desde la planilla (una sola vez)
+
+1. En el editor, elegí la función **activarAvisos** y apretá **Ejecutar**.
+2. Si Google pide permisos nuevos, aceptalos igual que antes.
+3. Para comprobarlo, entrá a **Activadores** (el reloj del menú de la izquierda): tiene que aparecer `alEditar` con el evento "Al editar".
+
+Desde ahora, cuando elegís **Cancelada** en la planilla, al cliente le llega un mail avisándole. Si volvés a ejecutar **activarAvisos**, no se duplica.
 
 ## 5. Publicarlo como app web
 
@@ -61,13 +69,17 @@ Listo: el formulario deja de estar en modo demostración.
 
 ## Día a día
 
-- **Cancelar una reserva:** en la columna **Estado**, abrí la lista desplegable y elegí **Cancelada**. La fila se pone gris y tachada, y ese lugar vuelve a quedar libre en la página. Si te equivocaste, volvé a elegir **Confirmada**.
+- **Cancelar una reserva desde el local:** en la columna **Estado**, abrí la lista desplegable y elegí **Cancelada**. La fila se pone gris y tachada, el lugar vuelve a quedar libre en la página y al cliente le llega un mail avisándole. Si te equivocaste, volvé a elegir **Confirmada**, pero ojo: el mail de cancelación ya salió, así que conviene escribirle al cliente.
+- **Cuando cancela el cliente:** el mail de confirmación trae un link **Cancelar mi reserva** que abre `cancelar.html` en el sitio. Ahí ve su reserva y un botón para cancelarla. La planilla pasa sola a **Cancelada**, al cliente le llega un mail y a vos un aviso.
+  - El aviso llega a la cuenta de Google dueña del script. Si no lo querés, poné `AVISAR_AL_LOCAL = false` en `codigo.gs`.
+  - Cada link lleva un código al azar distinto, así nadie puede cancelar la reserva de otro probando links.
+  - El link apunta al sitio publicado (`URL_SITIO` en `codigo.gs`), así que funciona cuando `cancelar.html` ya está subido a GitHub Pages.
 - **Si cambiás el script:** pegá el código nuevo, guardá y volvé a ejecutar **configurar**. No borra reservas: solo actualiza los títulos, la lista desplegable y los colores. Después andá a **Implementar → Administrar implementaciones**, tocá el lápiz y en **Versión** elegí **Nueva versión**. Así la URL sigue siendo la misma. Si hacés una "Nueva implementación", la URL cambia y hay que pegarla de nuevo en `datos.js`.
 - **Si cambiás los horarios:** cambialos en los dos lugares, `js/datos.js` y `codigo.gs`, para que coincidan.
 
 ## Límites a tener en cuenta
 
-- Una cuenta de Gmail gratis puede mandar unos **100 mails por día** desde scripts. Para un portafolio alcanza de sobra.
+- Una cuenta de Gmail gratis puede mandar unos **100 mails por día** desde scripts, contando confirmaciones, cancelaciones y avisos. Para un portafolio alcanza de sobra.
 - La URL del script queda visible en el código del sitio, como pasa en cualquier formulario. Para que no la usen para cargar basura:
   - El script vuelve a validar todo del lado del servidor.
   - Hay un campo trampa invisible que frena a los robots simples.

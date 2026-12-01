@@ -273,7 +273,7 @@ function mostrarConfirmacion(datos) {
   detalle.textContent = `${datos.nombre}, te esperamos el ${fecha} a las ${datos.turno} h, mesa para ${personas}.`;
   mail.textContent = modoDemo
     ? 'Modo demostración: la reserva no se guardó ni se envió ningún mail.'
-    : `Te mandamos la confirmación a ${datos.email}.`;
+    : `Te mandamos la confirmación a ${datos.email}. Si no podés venir, ahí tenés un link para cancelar.`;
 
   caja.querySelector('button').addEventListener('click', () => {
     caja.remove();
