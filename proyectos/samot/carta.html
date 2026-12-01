@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carta · SAMOT Parrilla</title>
+  <meta name="description" content="La carta de SAMOT: cortes madurados a la leña, entradas, guarniciones y postres. Descargala en PDF.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Carta · SAMOT Parrilla">
+  <meta property="og:description" content="Cortes madurados a la leña, entradas, guarniciones y postres. Descargá la carta en PDF.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1588182657969-777d766e31ab?w=1200&h=630&q=70&auto=format&fit=crop">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav nav--solida" id="nav">
+    <div class="nav__interior">
+      <a class="nav__marca" href="index.html">SAMOT</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Abrir menú</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="index.html#historia">Historia</a></li>
+          <li><a href="carta.html" aria-current="page">Carta</a></li>
+          <li><a href="index.html#resenas">Reseñas</a></li>
+          <li><a href="index.html#horarios">Horarios</a></li>
+        </ul>
+        <a class="boton boton--secundario" href="index.html#reservas">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="carta-pagina">
+    <div class="contenedor">
+      <p class="carta__marca-impresion" aria-hidden="true">SAMOT</p>
+      <div class="carta__encabezado">
+        <div>
+          <p class="etiqueta">Carta</p>
+          <h1 class="titulo">Del fuego a la mesa</h1>
+        </div>
+        <a class="boton boton--secundario" href="pdf/carta-samot.pdf" target="_blank" rel="noopener">Ver carta en PDF<span class="sr-only"> (se abre en otra pestaña)</span></a>
+      </div>
+
+      <!-- PLACEHOLDER: platos y precios inventados -->
+      <div class="carta__columnas">
+        <section class="carta__seccion" aria-labelledby="sec-entradas">
+          <h2 id="sec-entradas">Para empezar</h2>
+          <ul class="platos">
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Empanada de carne cortada a cuchillo</h3><span class="plato__precio">$4.200</span></div>
+              <p class="plato__desc">Al horno de barro. La unidad.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Provoleta de cabra</h3><span class="plato__precio">$12.800</span></div>
+              <p class="plato__desc">Con miel de caña, nueces tostadas y tomillo.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Mollejas crocantes</h3><span class="plato__precio">$16.500</span></div>
+              <p class="plato__desc">Con limón grillado y sal en escamas.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Chorizo de campo</h3><span class="plato__precio">$7.900</span></div>
+              <p class="plato__desc">Elaboración propia, con pan de masa madre.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="carta__seccion" aria-labelledby="sec-cortes">
+          <h2 id="sec-cortes">Cortes a la leña</h2>
+          <ul class="platos">
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Ojo de bife madurado</h3><span class="plato__precio">$34.000</span></div>
+              <p class="plato__desc">400 g, 28 días de maduración en seco.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Bife de chorizo</h3><span class="plato__precio">$29.500</span></div>
+              <p class="plato__desc">450 g, de novillo pastoril.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Entraña fina</h3><span class="plato__precio">$27.500</span></div>
+              <p class="plato__desc">Con criolla de tomates asados.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Tomahawk para compartir</h3><span class="plato__precio">$68.000</span></div>
+              <p class="plato__desc">1,2 kg, 35 días de maduración. Para dos o tres personas.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Cordero patagónico</h3><span class="plato__precio">$31.000</span></div>
+              <p class="plato__desc">Costillar a la cruz, con salsa de hierbas.</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="carta__seccion" aria-labelledby="sec-guarniciones">
+          <h2 id="sec-guarniciones">Guarniciones</h2>
+          <ul class="platos">
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Papas rotas al romero</h3><span class="plato__precio">$7.500</span></div>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Calabaza a las brasas</h3><span class="plato__precio">$7.200</span></div>
+              <p class="plato__desc">Con queso de cabra y semillas.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Ensalada de hojas verdes</h3><span class="plato__precio">$6.800</span></div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="carta__seccion" aria-labelledby="sec-postres">
+          <h2 id="sec-postres">Postres</h2>
+          <ul class="platos">
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Flan casero</h3><span class="plato__precio">$6.900</span></div>
+              <p class="plato__desc">Con dulce de leche y crema.</p>
+            </li>
+            <li class="plato">
+              <div class="plato__linea"><h3 class="plato__nombre">Panqueque quemado</h3><span class="plato__precio">$7.400</span></div>
+              <p class="plato__desc">Con dulce de leche, flambeado en la mesa.</p>
+            </li>
+          </ul>
+        </section>
+      </div>
+
+      <p class="carta__aclaracion">Precios en pesos argentinos, IVA incluido. Consultá por opciones sin TACC.</p>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__legal">
+      <p>Sitio de demostración: SAMOT es un restaurante ficticio creado para un portafolio. <a href="index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

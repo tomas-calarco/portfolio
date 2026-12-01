@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMOT · Panel de reservas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* Mismos tokens que el sitio (DESIGN.md) */
+    :root {
+      --color-fondo: #0E0C0A;
+      --color-superficie: #1A1714;
+      --color-superficie-2: #221E1A;
+      --color-borde: #3A332C;
+      --color-texto: #F3ECE0;
+      --color-texto-suave: #B3A898;
+      --color-texto-tenue: #91877A;
+      --color-bronce: #C9A45C;
+      --color-bronce-hover: #DDBB78;
+      --color-brasa: #E38B5F;
+      --color-exito: #7FB38A;
+      --color-error: #E07A6A;
+      --color-deshabilitado: #4A433B;
+      --fuente-titulos: 'Cormorant Garamond', Georgia, serif;
+      --fuente-texto: 'Jost', system-ui, sans-serif;
+      --radio: 2px;
+      --margen: 1rem;
+    }
+    @media (min-width: 768px) { :root { --margen: 2rem; } }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--color-fondo);
+      color: var(--color-texto);
+      font-family: var(--fuente-texto);
+      font-size: 1rem;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 { font-family: var(--fuente-titulos); font-weight: 500; margin: 0; }
+    a { color: var(--color-bronce); }
+    :focus-visible { outline: 2px solid var(--color-bronce); outline-offset: 2px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+    .etiqueta {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--color-texto-suave);
+    }
+
+    /* Botones */
+    .boton {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 40px; padding: 0.5rem 1rem;
+      border: 1px solid var(--color-bronce); border-radius: var(--radio);
+      background: transparent; color: var(--color-bronce);
+      font: 500 0.75rem/1.2 var(--fuente-texto); letter-spacing: 0.15em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap;
+    }
+    .boton:hover { background: rgb(201 164 92 / 0.1); }
+    .boton--principal { background: var(--color-bronce); color: var(--color-fondo); }
+    .boton--principal:hover { background: var(--color-bronce-hover); border-color: var(--color-bronce-hover); }
+    .boton--chico { min-height: 34px; padding: 0.35rem 0.75rem; font-size: 0.6875rem; }
+    .boton--peligro { border-color: var(--color-borde); color: var(--color-error); }
+    .boton--peligro:hover { border-color: var(--color-error); background: rgb(224 122 106 / 0.1); }
+    .boton--silencioso { border-color: transparent; color: var(--color-texto-suave); }
+    .boton--silencioso:hover { color: var(--color-texto); background: var(--color-superficie-2); }
+    .boton--icono { width: 40px; padding: 0; font-size: 1.1rem; letter-spacing: 0; border-color: var(--color-borde); color: var(--color-texto); }
+    .boton:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Encabezado */
+    .barra {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--color-fondo); border-bottom: 1px solid var(--color-borde);
+    }
+    .barra__interior {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      max-width: 80rem; margin: 0 auto; padding: 0.75rem var(--margen);
+    }
+    .marca { display: flex; align-items: baseline; gap: 0.75rem; }
+    .marca__nombre { font-family: var(--fuente-titulos); font-size: 1.5rem; font-weight: 600; letter-spacing: 0.3em; }
+
+    main { max-width: 80rem; margin: 0 auto; padding: 1.5rem var(--margen) 4rem; }
+
+    /* Navegación por día */
+    .dia {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .dia__titulo { font-size: clamp(1.75rem, 4vw, 2.5rem); line-height: 1.1; }
+    .dia__titulo::first-letter { text-transform: uppercase; }
+    .dia__subtitulo { color: var(--color-texto-suave); margin: 0.25rem 0 0; font-size: 0.9375rem; }
+    .dia__controles { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+    .campo-fecha {
+      min-height: 40px; padding: 0.4rem 0.75rem;
+      background: var(--color-superficie); color: var(--color-texto);
+      border: 1px solid var(--color-borde); border-radius: var(--radio);
+      font: inherit; color-scheme: dark;
+    }
+
+    /* Resumen */
+    .resumen {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: var(--color-borde); border: 1px solid var(--color-borde);
+      margin-bottom: 2rem;
+    }
+    .resumen__dato { background: var(--color-superficie); padding: 1rem; }
+    .resumen__numero { display: block; font-family: var(--fuente-titulos); font-size: 2.25rem; line-height: 1; color: var(--color-bronce); font-variant-numeric: lining-nums; }
+
+    /* Turnos */
+    .grupo { margin-bottom: 2.5rem; }
+    .grupo__titulo { font-size: 1.5rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--color-borde); }
+    .turnos { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+    .turno {
+      background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: var(--radio);
+      display: flex; flex-direction: column;
+    }
+    .turno--pasado { opacity: 0.7; }
+    .turno__cabecera {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-borde);
+    }
+    .turno__hora { font-family: var(--fuente-titulos); font-size: 1.75rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+    .cupo { display: flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--color-texto-suave); }
+    .cupo__barras { display: flex; gap: 3px; }
+    .cupo__barra { width: 14px; height: 6px; border-radius: 1px; background: var(--color-deshabilitado); }
+    .cupo--libre .cupo__barra--llena { background: var(--color-exito); }
+    .cupo--casi .cupo__barra--llena { background: var(--color-bronce); }
+    .cupo--lleno .cupo__barra--llena { background: var(--color-brasa); }
+    .cupo--lleno .cupo__texto { color: var(--color-brasa); }
+
+    .reservas { list-style: none; margin: 0; padding: 0; }
+    .reserva { padding: 0.75rem 1rem; border-bottom: 1px solid var(--color-borde); }
+    .reserva:last-child { border-bottom: 0; }
+    .reserva__linea { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+    .reserva__nombre { font-weight: 500; }
+    .reserva__personas { color: var(--color-texto-suave); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .reserva__detalle { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--color-texto-suave); overflow-wrap: anywhere; }
+    .reserva__detalle a { color: var(--color-texto-suave); }
+    .reserva__comentario { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--color-texto); font-style: italic; overflow-wrap: anywhere; }
+    .reserva__acciones { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; }
+    .chip {
+      display: inline-block; padding: 0.1rem 0.5rem; border-radius: 999px;
+      font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; vertical-align: 2px;
+    }
+    .chip--llego { background: rgb(127 179 138 / 0.15); color: var(--color-exito); }
+    .chip--cancelada { background: var(--color-superficie-2); color: var(--color-texto-tenue); }
+    .reserva--llego .reserva__nombre::after { content: ''; }
+    .reserva--cancelada .reserva__nombre,
+    .reserva--cancelada .reserva__personas { text-decoration: line-through; color: var(--color-texto-tenue); }
+    .turno__vacio { padding: 1rem; margin: 0; color: var(--color-texto-tenue); font-size: 0.9375rem; }
+
+    .aviso {
+      padding: 2rem; text-align: center; color: var(--color-texto-suave);
+      background: var(--color-superficie); border: 1px dashed var(--color-borde);
+    }
+    .error-carga { color: var(--color-error); }
+
+    /* Diálogos */
+    dialog {
+      width: min(32rem, calc(100% - 2rem)); padding: 0;
+      background: var(--color-superficie); color: var(--color-texto);
+      border: 1px solid var(--color-borde); border-radius: var(--radio);
+    }
+    dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+    .dialogo__cuerpo { padding: 1.5rem; }
+    .dialogo__titulo { font-size: 1.75rem; margin-bottom: 1rem; }
+    .dialogo__acciones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.5rem; margin-top: 1.5rem; }
+    .formulario { display: grid; gap: 1rem; grid-template-columns: 1fr 1fr; }
+    .campo { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; }
+    .campo--ancho { grid-column: 1 / -1; }
+    .campo label { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-texto-suave); }
+    .campo input, .campo select, .campo textarea {
+      width: 100%; min-height: 42px; padding: 0.5rem 0.75rem;
+      background: var(--color-fondo); color: var(--color-texto);
+      border: 1px solid var(--color-borde); border-radius: var(--radio);
+      font: inherit; color-scheme: dark;
+    }
+    .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--color-bronce); outline: none; }
+    .campo__ayuda { font-size: 0.8125rem; color: var(--color-texto-tenue); }
+    .dialogo__error { color: var(--color-error); margin: 1rem 0 0; font-size: 0.9375rem; }
+    .dialogo__error:empty { display: none; }
+    @media (max-width: 480px) { .formulario { grid-template-columns: 1fr; } }
+
+    /* Mensajes flotantes */
+    .toast {
+      position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+      max-width: calc(100% - 2rem); padding: 0.75rem 1.25rem;
+      background: var(--color-superficie-2); border: 1px solid var(--color-bronce); border-radius: var(--radio);
+      color: var(--color-texto); font-size: 0.9375rem;
+    }
+    .toast:empty { display: none; }
+    .toast--error { border-color: var(--color-error); }
+
+    .demo {
+      background: rgb(227 139 95 / 0.12); color: var(--color-brasa);
+      text-align: center; font-size: 0.8125rem; padding: 0.4rem var(--margen);
+    }
+
+    @media (max-width: 600px) {
+      .marca .etiqueta { display: none; }
+      .resumen__numero { font-size: 1.75rem; }
+      .resumen__dato { padding: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo" id="aviso-demo" hidden>Modo demostración: datos inventados, no se conecta a ninguna planilla.</div>
+
+  <header class="barra">
+    <div class="barra__interior">
+      <div class="marca">
+        <span class="marca__nombre">SAMOT</span>
+        <span class="etiqueta">Panel de reservas</span>
+      </div>
+      <button class="boton boton--principal" type="button" id="boton-nueva">+ Nueva reserva</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="dia" aria-labelledby="dia-titulo">
+      <div>
+        <h1 class="dia__titulo" id="dia-titulo">Reservas</h1>
+        <p class="dia__subtitulo" id="dia-subtitulo" aria-live="polite"></p>
+      </div>
+      <div class="dia__controles">
+        <button class="boton boton--icono" type="button" id="dia-anterior" aria-label="Día anterior">‹</button>
+        <label class="sr-only" for="dia-fecha">Elegir día</label>
+        <input class="campo-fecha" type="date" id="dia-fecha">
+        <button class="boton boton--icono" type="button" id="dia-siguiente" aria-label="Día siguiente">›</button>
+        <button class="boton boton--silencioso" type="button" id="dia-hoy">Hoy</button>
+        <button class="boton boton--silencioso" type="button" id="actualizar">Actualizar</button>
+      </div>
+    </section>
+
+    <div class="resumen" id="resumen" aria-label="Resumen del día">
+      <div class="resumen__dato"><span class="resumen__numero" id="total-reservas">–</span><span class="etiqueta">Reservas</span></div>
+      <div class="resumen__dato"><span class="resumen__numero" id="total-personas">–</span><span class="etiqueta">Personas</span></div>
+      <div class="resumen__dato"><span class="resumen__numero" id="total-llegaron">–</span><span class="etiqueta">Llegaron</span></div>
+    </div>
+
+    <div id="contenido" aria-live="polite" aria-busy="true">
+      <p class="aviso">Cargando reservas…</p>
+    </div>
+  </main>
+
+  <!-- Nueva reserva -->
+  <dialog id="dialogo-nueva" aria-labelledby="nueva-titulo">
+    <form class="dialogo__cuerpo" id="form-nueva" novalidate>
+      <h2 class="dialogo__titulo" id="nueva-titulo">Nueva reserva</h2>
+      <div class="formulario">
+        <div class="campo">
+          <label for="nueva-fecha">Día</label>
+          <input type="date" id="nueva-fecha" name="fecha" required>
+        </div>
+        <div class="campo">
+          <label for="nueva-turno">Horario</label>
+          <select id="nueva-turno" name="turno" required></select>
+        </div>
+        <div class="campo">
+          <label for="nueva-personas">Personas</label>
+          <select id="nueva-personas" name="personas"></select>
+        </div>
+        <div class="campo">
+          <label for="nueva-telefono">Teléfono</label>
+          <input type="tel" id="nueva-telefono" name="telefono" autocomplete="off">
+        </div>
+        <div class="campo campo--ancho">
+          <label for="nueva-nombre">Nombre y apellido</label>
+          <input type="text" id="nueva-nombre" name="nombre" required autocomplete="off">
+        </div>
+        <div class="campo campo--ancho">
+          <label for="nueva-email">Email (opcional)</label>
+          <input type="email" id="nueva-email" name="email" autocomplete="off" aria-describedby="nueva-email-ayuda">
+          <span class="campo__ayuda" id="nueva-email-ayuda">Si lo cargás, le llega el mail de confirmación con el link para cancelar.</span>
+        </div>
+        <div class="campo campo--ancho">
+          <label for="nueva-comentarios">Comentarios</label>
+          <input type="text" id="nueva-comentarios" name="comentarios" autocomplete="off">
+        </div>
+      </div>
+      <p class="dialogo__error" id="nueva-error" role="alert"></p>
+      <div class="dialogo__acciones">
+        <button class="boton boton--silencioso" type="button" data-cerrar>Volver</button>
+        <button class="boton boton--principal" type="submit" id="nueva-guardar">Guardar reserva</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirmar cancelación -->
+  <dialog id="dialogo-cancelar" aria-labelledby="cancelar-titulo">
+    <div class="dialogo__cuerpo">
+      <h2 class="dialogo__titulo" id="cancelar-titulo">¿Cancelar la reserva?</h2>
+      <p id="cancelar-detalle"></p>
+      <p class="campo__ayuda" id="cancelar-mail"></p>
+      <div class="dialogo__acciones">
+        <button class="boton boton--silencioso" type="button" data-cerrar>No, volver</button>
+        <button class="boton boton--peligro" type="button" id="cancelar-confirmar">Sí, cancelar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ================================================================
+       Conexión con el servidor (codigo.gs) mediante google.script.run.
+       Si la página se abre fuera de Google (por ejemplo, con Live Server),
+       usa datos inventados para poder verla y probarla.
+       ================================================================ */
+    const enGoogle = typeof google !== 'undefined' && google.script && google.script.run;
+
+    function llamar(funcion, ...args) {
+      if (!enGoogle) return demo[funcion](...args);
+      return new Promise((resolver, rechazar) => {
+        google.script.run
+          .withSuccessHandler(resolver)
+          .withFailureHandler((err) => rechazar(err))[funcion](...args);
+      });
+    }
+
+    /* ---------- Estado de la página ---------- */
+    const $ = (id) => document.getElementById(id);
+    let fechaActual = '';
+    let datosDia = null;
+    let reservaACancelar = null;
+
+    /* ---------- Fechas ---------- */
+    function aTexto(fecha) {
+      const p = (n) => String(n).padStart(2, '0');
+      return `${fecha.getFullYear()}-${p(fecha.getMonth() + 1)}-${p(fecha.getDate())}`;
+    }
+    function aFecha(texto) {
+      const [a, m, d] = texto.split('-').map(Number);
+      return new Date(a, m - 1, d);
+    }
+    function sumarDias(texto, dias) {
+      const f = aFecha(texto);
+      f.setDate(f.getDate() + dias);
+      return aTexto(f);
+    }
+    function fechaLarga(texto) {
+      return aFecha(texto).toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', '');
+    }
+    function horaActual() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    /* ---------- Mensajes ---------- */
+    let temporizadorToast;
+    function avisar(texto, esError = false) {
+      const t = $('toast');
+      t.textContent = texto;
+      t.classList.toggle('toast--error', esError);
+      clearTimeout(temporizadorToast);
+      temporizadorToast = setTimeout(() => { t.textContent = ''; }, 4000);
+    }
+    function mensajeDeError(err) {
+      return (err && err.message) ? err.message : 'Algo salió mal. Probá de nuevo.';
+    }
+
+    /* ---------- Cargar y dibujar un día ---------- */
+    async function cargarDia(fecha, { silencioso = false } = {}) {
+      fechaActual = fecha;
+      $('dia-fecha').value = fecha;
+      $('dia-titulo').textContent = fechaLarga(fecha);
+      const contenido = $('contenido');
+      contenido.setAttribute('aria-busy', 'true');
+      if (!silencioso) contenido.innerHTML = '<p class="aviso">Cargando reservas…</p>';
+
+      try {
+        datosDia = await llamar('panelDia', fecha);
+        if (fecha !== fechaActual) return; // el usuario ya cambió de día
+        dibujar(datosDia);
+      } catch (err) {
+        contenido.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'aviso error-carga';
+        p.textContent = 'No se pudieron cargar las reservas: ' + mensajeDeError(err);
+        contenido.append(p);
+      } finally {
+        contenido.setAttribute('aria-busy', 'false');
+      }
+    }
+
+    function dibujar(d) {
+      const esHoy = d.fecha === d.hoy;
+      const pasado = d.fecha < d.hoy;
+      $('dia-subtitulo').textContent = esHoy ? 'Hoy' : pasado ? 'Día pasado' : '';
+      $('total-reservas').textContent = d.totales.reservas;
+      $('total-personas').textContent = d.totales.personas;
+      $('total-llegaron').textContent = d.totales.llegaron;
+
+      const contenido = $('contenido');
+      contenido.innerHTML = '';
+
+      if (d.cerrado) {
+        contenido.innerHTML = '<p class="aviso">Ese día el restaurante está cerrado.</p>';
+      }
+
+      // Agrupar turnos en Almuerzo / Cena
+      const grupos = [];
+      d.turnos.forEach((t) => {
+        let g = grupos.find((x) => x.nombre === t.grupo);
+        if (!g) grupos.push(g = { nombre: t.grupo, turnos: [] });
+        g.turnos.push(t);
+      });
+
+      grupos.forEach((g) => {
+        const seccion = document.createElement('section');
+        seccion.className = 'grupo';
+        const h2 = document.createElement('h2');
+        h2.className = 'grupo__titulo';
+        h2.textContent = g.nombre;
+        const lista = document.createElement('div');
+        lista.className = 'turnos';
+        g.turnos.forEach((t) => lista.append(tarjetaTurno(t, d, pasado || (esHoy && t.hora < horaActual() && t.hora >= '06:00'))));
+        seccion.append(h2, lista);
+        contenido.append(seccion);
+      });
+
+      // Reservas con un horario que ya no existe (por ejemplo, si cambiaron los horarios)
+      if (d.fueraDeHorario.length) {
+        const seccion = document.createElement('section');
+        seccion.className = 'grupo';
+        seccion.innerHTML = '<h2 class="grupo__titulo">Fuera de horario</h2>';
+        const lista = document.createElement('div');
+        lista.className = 'turnos';
+        d.fueraDeHorario.forEach((r) => lista.append(tarjetaTurno({ hora: r.turno, ocupados: 0, reservas: [r] }, d, pasado)));
+        seccion.append(lista);
+        contenido.append(seccion);
+      }
+    }
+
+    function tarjetaTurno(t, d, pasado) {
+      const tarjeta = document.createElement('article');
+      tarjeta.className = 'turno' + (pasado ? ' turno--pasado' : '');
+      tarjeta.setAttribute('aria-label', `Turno ${t.hora}`);
+
+      const cabecera = document.createElement('div');
+      cabecera.className = 'turno__cabecera';
+      const hora = document.createElement('h3');
+      hora.className = 'turno__hora';
+      hora.textContent = t.hora;
+
+      const estadoCupo = t.ocupados >= d.cupo ? 'lleno' : t.ocupados >= d.cupo - 1 && t.ocupados > 0 ? 'casi' : 'libre';
+      const cupo = document.createElement('div');
+      cupo.className = 'cupo cupo--' + estadoCupo;
+      const barras = document.createElement('span');
+      barras.className = 'cupo__barras';
+      barras.setAttribute('aria-hidden', 'true');
+      for (let i = 0; i < d.cupo; i++) {
+        const b = document.createElement('span');
+        b.className = 'cupo__barra' + (i < t.ocupados ? ' cupo__barra--llena' : '');
+        barras.append(b);
+      }
+      const texto = document.createElement('span');
+      texto.className = 'cupo__texto';
+      texto.textContent = t.ocupados >= d.cupo ? 'Completo' : `${t.ocupados} de ${d.cupo}`;
+      cupo.append(barras, texto);
+      cabecera.append(hora, cupo);
+      tarjeta.append(cabecera);
+
+      if (t.reservas.length === 0) {
+        const vacio = document.createElement('p');
+        vacio.className = 'turno__vacio';
+        vacio.textContent = 'Sin reservas';
+        tarjeta.append(vacio);
+        return tarjeta;
+      }
+
+      const ul = document.createElement('ul');
+      ul.className = 'reservas';
+      t.reservas.forEach((r) => ul.append(filaReserva(r, d)));
+      tarjeta.append(ul);
+      return tarjeta;
+    }
+
+    function filaReserva(r, d) {
+      const li = document.createElement('li');
+      li.className = 'reserva' + (r.estado === 'Llegó' ? ' reserva--llego' : r.estado === 'Cancelada' ? ' reserva--cancelada' : '');
+
+      // Todo lo que viene de la planilla se escribe con textContent (nunca innerHTML)
+      const linea = document.createElement('div');
+      linea.className = 'reserva__linea';
+      const nombre = document.createElement('span');
+      nombre.className = 'reserva__nombre';
+      nombre.textContent = r.nombre + ' ';
+      if (r.estado !== 'Confirmada') {
+        const chip = document.createElement('span');
+        chip.className = 'chip ' + (r.estado === 'Llegó' ? 'chip--llego' : 'chip--cancelada');
+        chip.textContent = r.estado;
+        nombre.append(chip);
+      }
+      const personas = document.createElement('span');
+      personas.className = 'reserva__personas';
+      personas.textContent = r.personas === 1 ? '1 persona' : `${r.personas} personas`;
+      linea.append(nombre, personas);
+      li.append(linea);
+
+      if (r.telefono || r.email) {
+        const detalle = document.createElement('p');
+        detalle.className = 'reserva__detalle';
+        if (r.telefono) {
+          const tel = document.createElement('a');
+          tel.href = 'tel:' + r.telefono.replace(/[^+\d]/g, '');
+          tel.textContent = r.telefono;
+          detalle.append(tel);
+        }
+        if (r.telefono && r.email) detalle.append(' · ');
+        if (r.email) detalle.append(r.email);
+        li.append(detalle);
+      }
+      if (r.comentarios) {
+        const com = document.createElement('p');
+        com.className = 'reserva__comentario';
+        com.textContent = r.comentarios;
+        li.append(com);
+      }
+
+      const acciones = document.createElement('div');
+      acciones.className = 'reserva__acciones';
+      const futuroOHoy = d.fecha >= d.hoy;
+
+      if (r.estado === 'Confirmada') {
+        if (d.fecha <= d.hoy) acciones.append(boton('Llegó', 'boton--chico', () => cambiarEstado(r, 'Llegó')));
+        if (futuroOHoy) acciones.append(boton('Cancelar', 'boton--chico boton--peligro', () => pedirCancelacion(r)));
+      } else if (r.estado === 'Llegó') {
+        acciones.append(boton('Deshacer llegada', 'boton--chico boton--silencioso', () => cambiarEstado(r, 'Confirmada')));
+      } else if (r.estado === 'Cancelada' && futuroOHoy) {
+        acciones.append(boton('Reactivar', 'boton--chico boton--silencioso', () => cambiarEstado(r, 'Confirmada')));
+      }
+      if (acciones.children.length) li.append(acciones);
+      return li;
+    }
+
+    function boton(texto, clases, alHacerClic) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'boton ' + clases;
+      b.textContent = texto;
+      b.addEventListener('click', alHacerClic);
+      return b;
+    }
+
+    /* ---------- Acciones ---------- */
+    function clave(r) {
+      return { fila: r.fila, fecha: r.fecha, turno: r.turno, nombre: r.nombre };
+    }
+
+    async function cambiarEstado(r, nuevo) {
+      try {
+        const res = await llamar('panelCambiarEstado', clave(r), nuevo);
+        if (res && res.ok === false) return avisar(res.motivo, true);
+        avisar(nuevo === 'Llegó' ? `${r.nombre} llegó.` : nuevo === 'Cancelada' ? 'Reserva cancelada.' : 'Listo.');
+        await cargarDia(fechaActual, { silencioso: true });
+      } catch (err) {
+        avisar(mensajeDeError(err), true);
+      }
+    }
+
+    function pedirCancelacion(r) {
+      reservaACancelar = r;
+      $('cancelar-detalle').textContent = `${r.nombre} · ${r.turno} h · ${r.personas === 1 ? '1 persona' : r.personas + ' personas'}`;
+      $('cancelar-mail').textContent = r.email
+        ? `Le vamos a mandar un mail a ${r.email} avisando la cancelación.`
+        : 'No tiene email cargado: avisale por teléfono.';
+      $('dialogo-cancelar').showModal();
+    }
+
+    $('cancelar-confirmar').addEventListener('click', async () => {
+      const r = reservaACancelar;
+      $('dialogo-cancelar').close();
+      if (r) await cambiarEstado(r, 'Cancelada');
+    });
+
+    /* ---------- Nueva reserva ---------- */
+    async function cargarTurnosNueva() {
+      const select = $('nueva-turno');
+      const fecha = $('nueva-fecha').value;
+      select.innerHTML = '';
+      if (!fecha) return;
+      select.disabled = true;
+      try {
+        const d = fecha === fechaActual && datosDia ? datosDia : await llamar('panelDia', fecha);
+        if (d.turnos.length === 0) {
+          select.append(new Option('Cerrado ese día', ''));
+          return;
+        }
+        d.turnos.forEach((t) => {
+          const lleno = t.ocupados >= d.cupo;
+          const op = new Option(`${t.hora}${lleno ? ' · completo' : ` · ${d.cupo - t.ocupados} libre${d.cupo - t.ocupados === 1 ? '' : 's'}`}`, t.hora);
+          op.disabled = lleno;
+          select.append(op);
+        });
+        const primeraLibre = [...select.options].find((o) => !o.disabled);
+        if (primeraLibre) primeraLibre.selected = true;
+      } catch (err) {
+        select.append(new Option('No se pudieron cargar los horarios', ''));
+      } finally {
+        select.disabled = false;
+      }
+    }
+
+    function abrirNueva() {
+      const form = $('form-nueva');
+      form.reset();
+      $('nueva-error').textContent = '';
+      const hoy = datosDia ? datosDia.hoy : aTexto(new Date());
+      $('nueva-fecha').min = hoy;
+      $('nueva-fecha').value = fechaActual >= hoy ? fechaActual : hoy;
+      const maxPersonas = datosDia ? datosDia.maxPersonas : 5;
+      $('nueva-personas').innerHTML = '';
+      for (let i = 1; i <= maxPersonas; i++) $('nueva-personas').append(new Option(String(i), String(i), i === 2, i === 2));
+      cargarTurnosNueva();
+      $('dialogo-nueva').showModal();
+      $('nueva-nombre').focus();
+    }
+
+    $('nueva-fecha').addEventListener('change', cargarTurnosNueva);
+    $('boton-nueva').addEventListener('click', abrirNueva);
+
+    $('form-nueva').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const datos = {
+        fecha: f.fecha.value,
+        turno: f.turno.value,
+        personas: Number(f.personas.value),
+        nombre: f.nombre.value.trim(),
+        telefono: f.telefono.value.trim(),
+        email: f.email.value.trim(),
+        comentarios: f.comentarios.value.trim(),
+      };
+      const error = $('nueva-error');
+      if (!datos.turno) { error.textContent = 'Elegí un horario disponible.'; return; }
+      if (datos.nombre.length < 3) { error.textContent = 'Escribí el nombre y apellido.'; f.nombre.focus(); return; }
+
+      const guardar = $('nueva-guardar');
+      guardar.disabled = true;
+      guardar.textContent = 'Guardando…';
+      try {
+        const res = await llamar('panelCrear', datos);
+        if (!res.ok) { error.textContent = res.motivo; return; }
+        $('dialogo-nueva').close();
+        avisar(`Reserva guardada: ${datos.nombre}, ${datos.turno} h.`);
+        await cargarDia(datos.fecha);
+      } catch (err) {
+        error.textContent = mensajeDeError(err);
+      } finally {
+        guardar.disabled = false;
+        guardar.textContent = 'Guardar reserva';
+      }
+    });
+
+    // Botones "Volver" de los diálogos
+    document.querySelectorAll('[data-cerrar]').forEach((b) =>
+      b.addEventListener('click', () => b.closest('dialog').close()));
+
+    /* ---------- Navegación por días ---------- */
+    $('dia-anterior').addEventListener('click', () => cargarDia(sumarDias(fechaActual, -1)));
+    $('dia-siguiente').addEventListener('click', () => cargarDia(sumarDias(fechaActual, 1)));
+    $('dia-hoy').addEventListener('click', () => cargarDia(datosDia ? datosDia.hoy : aTexto(new Date())));
+    $('dia-fecha').addEventListener('change', (e) => { if (e.target.value) cargarDia(e.target.value); });
+    $('actualizar').addEventListener('click', async () => {
+      await cargarDia(fechaActual, { silencioso: true });
+      avisar('Actualizado.');
+    });
+
+    // Se actualiza solo cada minuto, salvo que haya un diálogo abierto
+    setInterval(() => {
+      if (!document.querySelector('dialog[open]') && !document.hidden) cargarDia(fechaActual, { silencioso: true });
+    }, 60000);
+
+    /* ================================================================
+       Modo demostración (solo fuera de Google): datos inventados en memoria.
+       PLACEHOLDER: nombres y teléfonos inventados.
+       ================================================================ */
+    const demo = (() => {
+      const hoy = aTexto(new Date());
+      const cupo = 3;
+      const horarios = {
+        0: [['12:00', '16:00']], 1: [], 2: [['20:00', '00:00']], 3: [['20:00', '00:00']], 4: [['20:00', '00:00']],
+        5: [['12:00', '16:00'], ['20:00', '01:00']], 6: [['12:00', '16:00'], ['20:00', '01:00']],
+      };
+      const turnos = (fecha) => {
+        const lista = [];
+        horarios[aFecha(fecha).getDay()].forEach(([desde, hasta]) => {
+          const ini = Number(desde.slice(0, 2)) * 60 + Number(desde.slice(3));
+          let fin = Number(hasta.slice(0, 2)) * 60 + Number(hasta.slice(3));
+          if (fin <= ini) fin += 1440;
+          for (let t = ini; t <= fin - 90; t += 30) {
+            lista.push({ hora: `${String(Math.floor(t / 60) % 24).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`, grupo: ini < 1020 ? 'Almuerzo' : 'Cena' });
+          }
+        });
+        return lista;
+      };
+      // Reservas de ejemplo en el próximo día con cena
+      let diaEjemplo = hoy;
+      while (!turnos(diaEjemplo).some((t) => t.grupo === 'Cena')) diaEjemplo = sumarDias(diaEjemplo, 1);
+      let fila = 2;
+      const r = (turno, nombre, personas, telefono, email, comentarios, estado = 'Confirmada') =>
+        ({ fila: fila++, fecha: diaEjemplo, turno, nombre, personas, telefono, email, comentarios, estado });
+      const reservas = [
+        r('20:00', 'Mariana Ruiz', 2, '+54 11 5555-0101', 'mariana@example.com', 'Aniversario', 'Llegó'),
+        r('20:00', 'Joaquín Pérez', 4, '+54 11 5555-0102', '', ''),
+        r('20:30', 'Lucía Fernández', 3, '', 'lucia@example.com', 'Una persona celíaca'),
+        r('21:00', 'Diego Sosa', 2, '+54 11 5555-0104', 'diego@example.com', ''),
+        r('21:00', 'Paula Gómez', 5, '+54 11 5555-0105', '', 'Cargada en el local · Silla para bebé'),
+        r('21:00', 'Martín Díaz', 2, '', 'martin@example.com', ''),
+        r('21:30', 'Sofía Herrera', 2, '+54 11 5555-0107', 'sofia@example.com', '', 'Cancelada'),
+      ];
+      const esperar = () => new Promise((res) => setTimeout(res, 250));
+      const activas = (f, t) => reservas.filter((x) => x.fecha === f && x.turno === t && x.estado !== 'Cancelada').length;
+
+      return {
+        async panelDia(fecha) {
+          await esperar();
+          const lista = turnos(fecha).map((t) => {
+            const rs = reservas.filter((x) => x.fecha === fecha && x.turno === t.hora)
+              .sort((a, b) => ({ Confirmada: 0, 'Llegó': 1, Cancelada: 2 }[a.estado]) - ({ Confirmada: 0, 'Llegó': 1, Cancelada: 2 }[b.estado]));
+            return { ...t, ocupados: rs.filter((x) => x.estado !== 'Cancelada').length, reservas: rs };
+          });
+          const act = reservas.filter((x) => x.fecha === fecha && x.estado !== 'Cancelada');
+          return {
+            fecha, hoy, cerrado: lista.length === 0, cupo, maxPersonas: 5, turnos: lista, fueraDeHorario: [],
+            totales: { reservas: act.length, personas: act.reduce((s, x) => s + x.personas, 0), llegaron: act.filter((x) => x.estado === 'Llegó').length },
+          };
+        },
+        async panelCambiarEstado(c, nuevo) {
+          await esperar();
+          const x = reservas.find((y) => y.fila === c.fila);
+          if (x.estado === 'Cancelada' && nuevo !== 'Cancelada' && activas(x.fecha, x.turno) >= cupo) return { ok: false, motivo: 'Ese turno ya está completo.' };
+          x.estado = nuevo;
+          return { ok: true };
+        },
+        async panelCrear(d) {
+          await esperar();
+          if (activas(d.fecha, d.turno) >= cupo) return { ok: false, motivo: 'Ese turno ya está completo.' };
+          reservas.push({ ...d, fila: fila++, comentarios: d.comentarios ? 'Cargada en el local · ' + d.comentarios : 'Cargada en el local', estado: 'Confirmada' });
+          return { ok: true };
+        },
+        diaEjemplo,
+      };
+    })();
+
+    /* ---------- Inicio ---------- */
+    if (!enGoogle) {
+      $('aviso-demo').hidden = false;
+      cargarDia(demo.diaEjemplo);
+    } else {
+      cargarDia(aTexto(new Date()));
+    }
+  </script>
+</body>
+</html>

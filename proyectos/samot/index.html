@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMOT · Parrilla</title>
+  <meta name="description" content="SAMOT, parrilla de cortes nobles a fuego de quebracho en Palermo. Reservá tu mesa online.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SAMOT · Parrilla">
+  <meta property="og:description" content="Cortes nobles a fuego de quebracho en Palermo. Reservá tu mesa online.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1588182657969-777d766e31ab?w=1200&h=630&q=70&auto=format&fit=crop">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav" id="nav">
+    <div class="nav__interior">
+      <a class="nav__marca" href="#inicio">SAMOT</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Abrir menú</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#historia">Historia</a></li>
+          <li><a href="carta.html">Carta</a></li>
+          <li><a href="#resenas">Reseñas</a></li>
+          <li><a href="#horarios">Horarios</a></li>
+        </ul>
+        <a class="boton boton--secundario" href="#reservas">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Portada -->
+    <section class="portada" id="inicio">
+      <img class="portada__foto"
+           src="https://images.unsplash.com/photo-1588182657969-777d766e31ab?w=1800&q=70&auto=format&fit=crop"
+           srcset="https://images.unsplash.com/photo-1588182657969-777d766e31ab?w=800&q=70&auto=format&fit=crop 800w,
+                   https://images.unsplash.com/photo-1588182657969-777d766e31ab?w=1200&q=70&auto=format&fit=crop 1200w,
+                   https://images.unsplash.com/photo-1588182657969-777d766e31ab?w=1800&q=70&auto=format&fit=crop 1800w"
+           sizes="100vw"
+           fetchpriority="high"
+           alt="Llamas de leña bajo la parrilla de hierro, en la penumbra">
+      <div class="portada__contenido contenedor">
+        <p class="etiqueta">Parrilla · Palermo</p>
+        <h1 class="portada__titulo">Fuego lento,<br><em>cortes nobles.</em></h1>
+        <p class="portada__bajada">Carne madurada, leña de quebracho y el tiempo que haga falta. Una mesa para quedarse.</p>
+        <div class="portada__acciones">
+          <a class="boton boton--principal" href="#reservas">Reservar mesa</a>
+          <a class="boton boton--secundario" href="carta.html">Ver la carta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nuestra historia (PLACEHOLDER: historia inventada) -->
+    <section class="seccion historia" id="historia">
+      <div class="contenedor historia__grilla">
+        <div class="historia__texto">
+          <p class="etiqueta">Nuestra historia</p>
+          <h2 class="titulo">Empezó con una parrilla en el patio.</h2>
+          <p class="lead">Durante años, los domingos de la familia giraban alrededor del fuego. En 2019 decidimos abrirle esa mesa a todos.</p>
+          <p>En SAMOT trabajamos con pocos productores, que conocemos por su nombre. Maduramos los cortes en nuestra cámara entre 21 y 35 días y los hacemos a leña, sin apuro y sin gas. La carta es corta a propósito: preferimos hacer pocas cosas y hacerlas muy bien.</p>
+          <dl class="historia__datos">
+            <div><dt>Maduración</dt><dd>21–35 días</dd></div>
+            <div><dt>Leña</dt><dd>Quebracho</dd></div>
+            <div><dt>Mesas</dt><dd>Solo 14</dd></div>
+          </dl>
+        </div>
+        <figure class="historia__foto">
+          <img src="https://images.unsplash.com/photo-1556269923-e4ef51d69638?w=1000&q=70&auto=format&fit=crop"
+               srcset="https://images.unsplash.com/photo-1556269923-e4ef51d69638?w=600&q=70&auto=format&fit=crop 600w,
+                       https://images.unsplash.com/photo-1556269923-e4ef51d69638?w=1000&q=70&auto=format&fit=crop 1000w"
+               sizes="(min-width: 900px) 45vw, 100vw"
+               alt="Corte de carne dorándose sobre la parrilla, con humo"
+               loading="lazy">
+        </figure>
+      </div>
+    </section>
+
+    <!-- Carta destacada (PLACEHOLDER: platos y precios inventados) -->
+    <section class="seccion destacados" id="carta">
+      <div class="contenedor">
+        <p class="etiqueta">De la parrilla</p>
+        <h2 class="titulo">Lo que más se pide</h2>
+        <ul class="platos">
+          <li class="plato">
+            <div class="plato__linea"><h3 class="plato__nombre">Ojo de bife madurado</h3><span class="plato__precio">$34.000</span></div>
+            <p class="plato__desc">400 g, 28 días de maduración en seco. Sal parrillera y chimichurri de la casa.</p>
+          </li>
+          <li class="plato">
+            <div class="plato__linea"><h3 class="plato__nombre">Entraña fina</h3><span class="plato__precio">$27.500</span></div>
+            <p class="plato__desc">Hecha a fuego fuerte, con criolla de tomates asados.</p>
+          </li>
+          <li class="plato">
+            <div class="plato__linea"><h3 class="plato__nombre">Provoleta de cabra</h3><span class="plato__precio">$12.800</span></div>
+            <p class="plato__desc">Con miel de caña, nueces tostadas y tomillo.</p>
+          </li>
+        </ul>
+        <a class="boton-silencioso" href="carta.html">Ver la carta completa →</a>
+      </div>
+    </section>
+
+    <!-- Reseñas (PLACEHOLDER: reseñas inventadas) -->
+    <section class="seccion resenas" id="resenas">
+      <div class="contenedor">
+        <p class="etiqueta">Reseñas</p>
+        <h2 class="titulo">Lo que dicen en la mesa</h2>
+        <div class="resenas__grilla">
+          <figure class="resena resena--grande">
+            <blockquote>
+              <p>El ojo de bife fue el mejor que comí en Buenos Aires. Y el servicio, atento sin estar encima. Volvimos al mes.</p>
+            </blockquote>
+            <figcaption>Mariana R. · Aniversario</figcaption>
+          </figure>
+          <figure class="resena">
+            <blockquote><p>Pocas mesas, buena música bajita y una carta de vinos pensada.</p></blockquote>
+            <figcaption>Joaquín P.</figcaption>
+          </figure>
+          <figure class="resena">
+            <blockquote><p>La provoleta sola vale la visita. Reservar fue rapidísimo.</p></blockquote>
+            <figcaption>Lucía F.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Días y horarios -->
+    <section class="seccion horarios" id="horarios">
+      <div class="contenedor horarios__grilla">
+        <div>
+          <p class="etiqueta">Días y horarios</p>
+          <h2 class="titulo">Te esperamos</h2>
+          <p class="estado-abierto" id="estado-abierto" aria-live="polite"></p>
+          <address class="horarios__contacto">
+            <span id="dato-direccion"></span><br>
+            <a id="dato-telefono" href="#"></a><br>
+            <a id="dato-email" href="#"></a>
+          </address>
+        </div>
+        <table class="tabla-horarios">
+          <caption class="sr-only">Horarios de apertura por día</caption>
+          <tbody id="tabla-horarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Reservas -->
+    <section class="seccion reservas" id="reservas">
+      <div class="contenedor reservas__grilla">
+        <div class="reservas__intro">
+          <p class="etiqueta">Reservas</p>
+          <h2 class="titulo">Reservá tu mesa</h2>
+          <p>Elegí el día, el horario y cuántos van a ser. La reserva queda confirmada al instante y te llega un mail con los detalles.</p>
+          <p class="nota">¿Son más de <span id="max-personas">5</span>? <a id="link-grupos" href="#">Escribinos</a> y armamos la mesa.</p>
+        </div>
+
+        <form class="formulario" id="form-reserva" novalidate>
+          <div class="campo">
+            <label for="personas">Personas</label>
+            <select id="personas" name="personas" required></select>
+          </div>
+          <div class="campo">
+            <label for="fecha">Día</label>
+            <input type="date" id="fecha" name="fecha" required aria-describedby="fecha-error">
+            <p class="campo__error" id="fecha-error" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="campo campo--turnos">
+            <legend>Horario</legend>
+            <div class="turnos" id="turnos"></div>
+            <p class="campo__ayuda" id="turnos-ayuda">Elegí un día para ver los horarios disponibles.</p>
+          </fieldset>
+
+          <div class="campo">
+            <label for="nombre">Nombre y apellido</label>
+            <input type="text" id="nombre" name="nombre" autocomplete="name" required aria-describedby="nombre-error">
+            <p class="campo__error" id="nombre-error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
+            <p class="campo__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="campo">
+            <label for="telefono">Teléfono <span class="opcional">(opcional)</span></label>
+            <input type="tel" id="telefono" name="telefono" autocomplete="tel">
+          </div>
+          <div class="campo campo--ancho">
+            <label for="comentarios">Comentarios <span class="opcional">(opcional)</span></label>
+            <textarea id="comentarios" name="comentarios" rows="3" placeholder="Alergias, celebraciones, silla para bebé…"></textarea>
+          </div>
+
+          <!-- Campo trampa contra robots: las personas no lo ven -->
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio-web">No completar</label>
+            <input type="text" id="sitio-web" name="sitioWeb" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="formulario__pie">
+            <button class="boton boton--principal" type="submit" id="boton-reservar">Confirmar reserva</button>
+            <p class="formulario__estado" id="estado-reserva" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__grilla">
+      <div>
+        <p class="pie__marca">SAMOT</p>
+        <p class="pie__texto">Parrilla de cortes nobles a fuego de leña.</p>
+      </div>
+      <div>
+        <p class="etiqueta">Dónde</p>
+        <p class="pie__texto" id="pie-direccion"></p>
+      </div>
+      <div>
+        <p class="etiqueta">Contacto</p>
+        <p class="pie__texto"><a id="pie-telefono" href="#"></a><br><a id="pie-email" href="#"></a></p>
+      </div>
+    </div>
+    <div class="contenedor pie__legal">
+      <p>Sitio de demostración: SAMOT es un restaurante ficticio creado para un portafolio. Fotos de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>.</p>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/reservas.js"></script>
+</body>
+</html>

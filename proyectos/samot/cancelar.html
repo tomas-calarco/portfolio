@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancelar reserva · SAMOT Parrilla</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="nav nav--solida" id="nav">
+    <div class="nav__interior">
+      <a class="nav__marca" href="index.html">SAMOT</a>
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Abrir menú</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18" /></svg>
+      </button>
+      <nav class="nav__menu" id="nav-menu" aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="index.html#historia">Historia</a></li>
+          <li><a href="carta.html">Carta</a></li>
+          <li><a href="index.html#resenas">Reseñas</a></li>
+          <li><a href="index.html#horarios">Horarios</a></li>
+        </ul>
+        <a class="boton boton--secundario" href="index.html#reservas">Reservar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="cancelar-pagina">
+    <div class="contenedor">
+      <p class="etiqueta">Tu reserva</p>
+      <h1 class="titulo" id="cancelar-titulo" tabindex="-1">Cancelar reserva</h1>
+
+      <!-- El contenido cambia según el estado: cargando, datos de la reserva, cancelada o error -->
+      <div class="cancelar" id="cancelar" aria-live="polite">
+        <p class="nota">Buscando tu reserva…</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie__legal">
+      <p>Sitio de demostración: SAMOT es un restaurante ficticio creado para un portafolio. <a href="index.html">Volver al inicio</a></p>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/cancelar.js"></script>
+</body>
+</html>
