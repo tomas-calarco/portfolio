@@ -37,29 +37,34 @@ function leerFecha(texto) {
   return new Date(a, m - 1, d);
 }
 
-// No se reserva para el mismo día: desde mañana hasta el máximo de anticipación
-const manana = new Date();
-manana.setDate(manana.getDate() + 1);
+// Se puede reservar desde hoy hasta el máximo de anticipación
+const hoyTexto = formatoFecha(new Date());
 const limite = new Date();
 limite.setDate(limite.getDate() + RESERVAS.diasAnticipacionMax);
-inputFecha.min = formatoFecha(manana);
+inputFecha.min = hoyTexto;
 inputFecha.max = formatoFecha(limite);
 
 /* ---------- Turnos ---------- */
 
-// Todos los turnos de un día, agrupados por franja (almuerzo / cena)
+// Todos los turnos de un día, agrupados por franja (almuerzo / cena).
+// Si el día es hoy, solo los que empiezan dentro de al menos RESERVAS.minutosAnticipacion.
 function turnosDelDia(fecha) {
+  const ahora = new Date();
+  const esHoy = formatoFecha(fecha) === formatoFecha(ahora);
+  const desdeMin = esHoy ? ahora.getHours() * 60 + ahora.getMinutes() + RESERVAS.minutosAnticipacion : 0;
+
   return HORARIOS[fecha.getDay()].map((franja) => {
     const inicio = aMinutos(franja.desde);
     const ultimo = cierreEnMinutos(franja) - RESERVAS.ultimoTurnoAntesMin;
     const horas = [];
     for (let t = inicio; t <= ultimo; t += RESERVAS.intervaloMin) {
+      if (t < desdeMin) continue;
       const h = Math.floor(t / 60) % 24;
       const m = t % 60;
       horas.push(`${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
     }
     return { nombre: inicio < 17 * 60 ? 'Almuerzo' : 'Cena', horas };
-  });
+  }).filter((grupo) => grupo.horas.length > 0);
 }
 
 // Le pregunta al script cuántas reservas hay en cada turno de esa fecha.
@@ -84,12 +89,17 @@ async function mostrarTurnos() {
 
   const fecha = leerFecha(inputFecha.value);
   if (inputFecha.value < inputFecha.min || inputFecha.value > inputFecha.max) {
-    mostrarError('fecha', `Podés reservar desde mañana y hasta ${RESERVAS.diasAnticipacionMax} días antes.`);
+    mostrarError('fecha', `Podés reservar desde hoy y hasta ${RESERVAS.diasAnticipacionMax} días antes.`);
     ayudaTurnos.textContent = '';
     return;
   }
 
   const grupos = turnosDelDia(fecha);
+  if (grupos.length === 0 && inputFecha.value === hoyTexto && HORARIOS[fecha.getDay()].length > 0) {
+    mostrarError('fecha', 'Para hoy ya no quedan horarios. Elegí otro día.');
+    ayudaTurnos.textContent = '';
+    return;
+  }
   if (grupos.length === 0) {
     mostrarError('fecha', `Los ${NOMBRES_DIAS[fecha.getDay()].toLowerCase()} estamos cerrados. Elegí otro día.`);
     ayudaTurnos.textContent = '';
@@ -237,8 +247,10 @@ form.addEventListener('submit', async (e) => {
     const resultado = await enviarReserva(datos);
     if (resultado.ok) {
       mostrarConfirmacion(datos);
-    } else if (resultado.motivo === 'lleno') {
-      estado.textContent = 'Justo se ocupó ese horario. Elegí otro, por favor.';
+    } else if (resultado.motivo === 'lleno' || resultado.motivo === 'turno') {
+      estado.textContent = resultado.motivo === 'lleno'
+        ? 'Justo se ocupó ese horario. Elegí otro, por favor.'
+        : 'Ese horario ya no está disponible. Elegí otro, por favor.';
       estado.classList.add('formulario__estado--error');
       await mostrarTurnos();
     } else {

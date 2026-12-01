@@ -27,6 +27,7 @@ const RESERVAS = {
   intervaloMin: 30,        // un turno cada 30 minutos
   ultimoTurnoAntesMin: 90, // el último turno es 1:30 h antes del cierre
   diasAnticipacionMax: 60, // se puede reservar hasta 60 días antes
+  minutosAnticipacion: 30, // para hoy, solo turnos que empiecen en 30 minutos o más
   cupoPorTurno: 3,         // lo controla el script de Google (paso 3)
 };
 

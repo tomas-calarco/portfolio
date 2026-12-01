@@ -18,6 +18,7 @@ const MAX_PERSONAS = 5;
 const DIAS_ANTICIPACION_MAX = 60;
 const INTERVALO_MIN = 30;
 const ULTIMO_TURNO_ANTES_MIN = 90;
+const MINUTOS_ANTICIPACION = 30; // para hoy, solo turnos que empiecen en 30 minutos o más
 
 // Dirección del sitio publicado: se usa para armar el link "Cancelar mi reserva" del mail
 const URL_SITIO = 'https://tomas-calarco.github.io/portfolio/proyectos/samot/';
@@ -306,6 +307,14 @@ function turnosDelDia(diaSemana) {
   return turnos;
 }
 
+// Minutos desde la medianoche en que empieza un turno (los de después de las 00:00 suman 24 h)
+function minutosDelTurno(diaSemana, turno) {
+  let m = aMinutos(turno);
+  const abre = Math.min.apply(null, HORARIOS[diaSemana].map((f) => aMinutos(f.desde)));
+  if (m < abre) m += 24 * 60;
+  return m;
+}
+
 // Repite en el servidor los mismos controles que hace la página,
 // porque cualquiera podría mandar datos sin pasar por el formulario
 function validar(d) {
@@ -313,11 +322,17 @@ function validar(d) {
 
   const limite = Utilities.formatDate(
     new Date(Date.now() + DIAS_ANTICIPACION_MAX * 24 * 60 * 60 * 1000), ZONA_HORARIA, 'yyyy-MM-dd');
-  if (d.fecha <= hoyTexto() || d.fecha > limite) return 'fecha';
+  if (d.fecha < hoyTexto() || d.fecha > limite) return 'fecha';
 
   const partes = d.fecha.split('-').map(Number);
   const diaSemana = new Date(partes[0], partes[1] - 1, partes[2]).getDay();
   if (turnosDelDia(diaSemana).indexOf(d.turno) === -1) return 'turno';
+
+  // Reserva para hoy: el turno tiene que empezar dentro de al menos MINUTOS_ANTICIPACION
+  if (d.fecha === hoyTexto()) {
+    const ahora = aMinutos(Utilities.formatDate(new Date(), ZONA_HORARIA, 'HH:mm'));
+    if (minutosDelTurno(diaSemana, d.turno) < ahora + MINUTOS_ANTICIPACION) return 'turno';
+  }
 
   const personas = Number(d.personas);
   if (!Number.isInteger(personas) || personas < 1 || personas > MAX_PERSONAS) return 'personas';

@@ -7,7 +7,7 @@ Sitio de un restaurante ficticio (parrilla premium) hecho con HTML, CSS y JavaSc
 - **Portada** con foto a pantalla completa y llamado a reservar.
 - **Nuestra historia**, **lo que más se pide**, **reseñas** y **días y horarios**. Los horarios avisan si el local está abierto ahora.
 - **Carta** en `carta.html`. El botón "Ver carta en PDF" abre `pdf/carta-samot.pdf` en otra pestaña. Ese PDF se genera desde la versión para imprimir de la carta, así que hay que volver a generarlo cada vez que cambie la carta.
-- **Reservas**: el cliente elige cuántas personas (hasta 5), el día y el turno (cada 30 minutos). No se puede reservar para el mismo día.
+- **Reservas**: el cliente elige cuántas personas (hasta 5), el día y el turno (cada 30 minutos). Se puede reservar para el mismo día, en turnos que empiecen dentro de 30 minutos o más.
 - **Panel para el personal**: una página aparte, hecha con Apps Script y publicada con acceso "Solo yo". Muestra las reservas por día y turno, los cupos, y permite marcar "Llegó", cancelar y cargar reservas a mano. Se puede ver en modo demostración abriendo `apps-script/panel/panel.html`.
 - **Cancelaciones**: el mail de confirmación trae un link a `cancelar.html` para que el cliente cancele solo. Si el local cancela desde la planilla, al cliente le llega un mail.
 
