@@ -2,6 +2,11 @@
 
 Respondé siempre en español (rioplatense).
 
+## Dónde trabajar
+
+- Programá siempre sobre la carpeta de este repo en mi computadora (la carpeta donde está este `CLAUDE.md`), nunca en una copia en la nube, así veo los cambios en vivo con Live Server de VS Code.
+- Si no tenés acceso a esa carpeta (por ejemplo, me olvidé de darte permisos), avisame antes de empezar en vez de trabajar en otro lado.
+
 ## Git
 
 - Nunca hagas `git push` sin que te lo pida explícitamente.
