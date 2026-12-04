@@ -203,6 +203,17 @@ img { max-width: 100%; }
 }
 .tarjeta:hover { transform: translateY(-4px); border-color: var(--acento); }
 .tarjeta p { color: var(--texto-suave); flex-grow: 1; }
+.tarjeta__imagen {
+  display: block;
+  width: calc(100% + 3rem);
+  max-width: none;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  margin: -1.5rem -1.5rem 1rem;
+  border-radius: calc(var(--radio) - 1px) calc(var(--radio) - 1px) 0 0;
+  border-bottom: 1px solid var(--borde);
+}
 .tarjeta__estado {
   align-self: flex-start;
   font-size: 0.75rem;
