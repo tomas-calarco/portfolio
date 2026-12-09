@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tomás Calarco · Portafolio</title>
-  <meta name="description" content="Portafolio de Tomás Calarco: páginas web, landings y proyectos con HTML, CSS y JavaScript.">
+  <meta name="description" content="Portafolio de Tomás Calarco: landings, sitios y aplicaciones web con React, Node y bases de datos.">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -28,7 +28,7 @@
       <p class="hero__saludo">Hola, soy</p>
       <h1 class="hero__titulo">Tomás Calarco</h1>
       <!-- TODO: confirmar el subtítulo -->
-      <p class="hero__subtitulo">Desarrollador web en formación. Armo páginas simples, rápidas y fáciles de usar con HTML, CSS y JavaScript.</p>
+      <p class="hero__subtitulo">Desarrollador web en formación. Armo landings y aplicaciones completas, del diseño a la base de datos: simples, rápidas y fáciles de usar.</p>
       <div class="hero__acciones">
         <a href="#proyectos" class="boton">Ver proyectos</a>
         <a href="#contacto" class="boton boton--secundario">Contactame</a>
@@ -42,7 +42,7 @@
         <!-- TODO: reemplazar con tu propia bio -->
         <div class="sobre-mi__texto">
           <p>Vengo del área de ingeniería de software y estoy construyendo este portafolio para mostrar lo que voy aprendiendo. Me interesa hacer sitios claros, accesibles y que carguen rápido.</p>
-          <p>Ahora estoy enfocado en el frontend y en trabajar con Git todos los días. El próximo paso es sumar proyectos con backend y base de datos.</p>
+          <p>Empecé con HTML, CSS y JavaScript y hoy también armo el backend: APIs con Node y Express, bases de datos PostgreSQL, logins, pagos y mails, publicados en Vercel. Trabajo con Git todos los días.</p>
         </div>
         <ul class="habilidades" aria-label="Tecnologías">
           <li>HTML</li>
@@ -51,6 +51,9 @@
           <li>Git</li>
           <li>GitHub</li>
           <li>APIs REST</li>
+          <li>React</li>
+          <li>Node + Express</li>
+          <li>PostgreSQL</li>
         </ul>
       </div>
     </section>
@@ -60,8 +63,19 @@
       <h2 class="seccion__titulo">Proyectos</h2>
       <div class="proyectos">
         <article class="tarjeta">
-          <img class="tarjeta__imagen" src="img/samot.webp" width="800" height="500" loading="lazy" alt="Portada del sitio de SAMOT: una parrilla con fuego y el título «Fuego lento, cortes nobles».">
+          <img class="tarjeta__imagen" src="img/barberia-oeste.webp" width="800" height="500" loading="lazy" alt="Portada de Barbería Oeste: un barbero recortando una barba con tijera y el título «Cortá cuando te queda bien».">
           <span class="tarjeta__estado">Nuevo</span>
+          <h3 class="tarjeta__titulo">Barbería Oeste · Turnos online</h3>
+          <p>Sistema de turnos para una barbería: el cliente elige barbero, día y horario, y recibe mails de confirmación con link para cancelar. Cada barbero tiene su agenda, que se actualiza sola, y el dueño un dashboard con cortes y facturación. Demo con cuentas de prueba que se reinicia cada noche.</p>
+          <ul class="tarjeta__tags"><li>React</li><li>Node + Express</li><li>PostgreSQL</li><li>Prisma</li><li>Vercel</li></ul>
+          <div class="tarjeta__links">
+            <a href="https://barberia-demo-sage.vercel.app" target="_blank" rel="noopener">Ver demo</a>
+            <a href="https://github.com/tomas-calarco/barberia-demo" target="_blank" rel="noopener">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <img class="tarjeta__imagen" src="img/samot.webp" width="800" height="500" loading="lazy" alt="Portada del sitio de SAMOT: una parrilla con fuego y el título «Fuego lento, cortes nobles».">
           <h3 class="tarjeta__titulo">SAMOT · Parrilla</h3>
           <p>Sitio para una parrilla premium: carta descargable en PDF y reservas con cupo por turno guardadas en Google Sheets, con mails de confirmación y cancelación y un panel para el personal.</p>
           <ul class="tarjeta__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Apps Script</li></ul>
