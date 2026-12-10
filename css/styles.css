@@ -240,6 +240,15 @@ img { max-width: 100%; }
   align-items: start;
 }
 .sobre-mi__texto p { margin-top: 0; color: var(--texto-suave); }
+.sobre-mi__foto {
+  display: block;
+  width: 160px;
+  height: 160px;
+  margin-bottom: 1.25rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--borde);
+}
 .habilidades {
   display: flex;
   flex-wrap: wrap;
@@ -412,6 +421,9 @@ img { max-width: 100%; }
   .nav__menu a { display: block; padding: 1rem; }
 
   .sobre-mi { grid-template-columns: 1fr; }
+  .sobre-mi__lateral { display: contents; }
+  .sobre-mi__foto { order: -1; margin-bottom: 0; }
+  .habilidades { order: 1; }
   .hero { padding-top: 3.5rem; padding-bottom: 3rem; }
   .whatsapp-flotante { padding: 0.85rem; }
   .whatsapp-flotante__texto { display: none; }
