@@ -20,8 +20,8 @@
     --fondo-alt: #ffffff;
     --texto: #0f172a;
     --texto-suave: #475569;
-    --acento: #0284c7;
-    --acento-oscuro: #0369a1;
+    --acento: #0369a1;
+    --acento-oscuro: #075985;
     --borde: #e2e8f0;
   }
 }
@@ -40,6 +40,29 @@ body {
 }
 
 a { color: var(--acento); }
+
+/* Foco visible al navegar con el teclado */
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Link para saltar al contenido (aparece al apretar Tab) */
+.saltar {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  background: var(--acento);
+  color: var(--fondo);
+  font-weight: 600;
+}
+.saltar:focus { top: 0.75rem; }
 img { max-width: 100%; }
 
 .contenedor {
@@ -122,20 +145,28 @@ img { max-width: 100%; }
 .boton--secundario { background: transparent; color: var(--acento); }
 .boton--secundario:hover { color: var(--fondo); }
 
+/* Botón de WhatsApp (verde de la marca con texto oscuro para buen contraste) */
+.boton--whatsapp {
+  background: #25d366;
+  border-color: #25d366;
+  color: #052e16;
+}
+.boton--whatsapp:hover { background: #1ebe5b; border-color: #1ebe5b; }
+
 /* ===== Hero ===== */
 .hero {
-  min-height: calc(100vh - 64px);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 3rem;
-  padding-bottom: 3rem;
+  padding-top: 6rem;
+  padding-bottom: 4rem;
 }
 .hero__saludo { color: var(--acento); font-weight: 600; margin: 0; }
 .hero__titulo {
-  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-size: clamp(2.1rem, 6vw, 3.75rem);
   line-height: 1.1;
-  margin: 0.25rem 0 1rem;
+  max-width: 18ch;
+  margin: 0.5rem 0 1.25rem;
 }
 .hero__subtitulo {
   font-size: 1.15rem;
@@ -161,6 +192,45 @@ img { max-width: 100%; }
   background: var(--acento);
 }
 .seccion__intro { color: var(--texto-suave); margin-top: 0; }
+
+/* ===== Servicios ===== */
+.servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+.servicio {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--fondo-alt);
+}
+.servicio__titulo { margin: 0 0 0.5rem; font-size: 1.25rem; }
+.servicio__para { margin: 0 0 1rem; color: var(--texto-suave); }
+.servicio__lista {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  flex-grow: 1;
+}
+.servicio__lista li {
+  position: relative;
+  padding-left: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+.servicio__lista li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--acento);
+  font-weight: 700;
+}
+.servicio__ejemplo { font-weight: 600; text-decoration: none; }
+.servicio__ejemplo:hover { text-decoration: underline; }
+.servicios__cta { margin: 2rem 0 0; color: var(--texto-suave); }
+.servicios__cta a { font-weight: 600; }
 
 /* ===== Sobre mí ===== */
 .sobre-mi {
@@ -192,6 +262,7 @@ img { max-width: 100%; }
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
 }
+.proyectos .tarjeta--destacada { grid-column: 1 / -1; }
 .tarjeta {
   display: flex;
   flex-direction: column;
@@ -202,7 +273,7 @@ img { max-width: 100%; }
   transition: transform 0.2s, border-color 0.2s;
 }
 .tarjeta:hover { transform: translateY(-4px); border-color: var(--acento); }
-.tarjeta p { color: var(--texto-suave); flex-grow: 1; }
+.tarjeta p { color: var(--texto-suave); }
 .tarjeta__imagen {
   display: block;
   width: calc(100% + 3rem);
@@ -214,7 +285,7 @@ img { max-width: 100%; }
   border-radius: calc(var(--radio) - 1px) calc(var(--radio) - 1px) 0 0;
   border-bottom: 1px solid var(--borde);
 }
-.tarjeta__estado {
+.tarjeta__rubro {
   align-self: flex-start;
   font-size: 0.75rem;
   font-weight: 600;
@@ -222,18 +293,40 @@ img { max-width: 100%; }
   letter-spacing: 0.05em;
   color: var(--acento);
 }
-.tarjeta__titulo { margin: 0.5rem 0 0; font-size: 1.25rem; }
+.tarjeta__titulo { margin: 0.35rem 0 0.75rem; font-size: 1.25rem; }
+.tarjeta p { margin: 0 0 0.75rem; }
+.tarjeta p strong { color: var(--texto); }
+.tarjeta .tarjeta__nota { font-size: 0.85rem; }
+
+/* Tarjeta destacada con video (barbería) */
+.tarjeta--destacada {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+.tarjeta--destacada:hover { transform: none; }
+.tarjeta__cuerpo { display: flex; flex-direction: column; }
+.tarjeta__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  border: 1px solid var(--borde);
+  background: #000;
+}
 .tarjeta__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   list-style: none;
   padding: 0;
-  margin: 0 0 1rem;
+  margin: auto 0 1rem; /* empuja etiquetas y links al fondo de la tarjeta */
 }
 .tarjeta__tags li {
-  font-size: 0.8rem;
-  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  padding: 0.1rem 0.5rem;
   border-radius: 6px;
   background: var(--fondo);
   color: var(--texto-suave);
@@ -263,6 +356,28 @@ img { max-width: 100%; }
 .campo textarea:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
 .formulario .boton { justify-self: start; }
 .formulario__estado { margin: 0; min-height: 1.5em; }
+.contacto__o { margin: 1.5rem 0 1rem; color: var(--texto-suave); }
+
+/* ===== Botón fijo de WhatsApp ===== */
+.whatsapp-flotante {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  background: #25d366;
+  color: #052e16;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s;
+}
+.whatsapp-flotante:hover { transform: translateY(-2px); }
+.whatsapp-flotante:focus-visible { outline-color: #25d366; }
 .formulario__estado.ok { color: #22c55e; }
 .formulario__estado.error { color: #ef4444; }
 
@@ -297,4 +412,17 @@ img { max-width: 100%; }
   .nav__menu a { display: block; padding: 1rem; }
 
   .sobre-mi { grid-template-columns: 1fr; }
+  .hero { padding-top: 3.5rem; padding-bottom: 3rem; }
+  .whatsapp-flotante { padding: 0.85rem; }
+  .whatsapp-flotante__texto { display: none; }
+  .footer { padding-bottom: 5.5rem; }
+}
+
+@media (max-width: 900px) {
+  .tarjeta--destacada { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .boton, .tarjeta, .whatsapp-flotante { transition: none; }
 }

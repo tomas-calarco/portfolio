@@ -3,35 +3,165 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tomás Calarco · Portafolio</title>
-  <meta name="description" content="Portafolio de Tomás Calarco: landings, sitios y aplicaciones web con React, Node y bases de datos.">
+  <title>Tomás Calarco · Sitios web y sistemas para negocios</title>
+  <meta name="description" content="Hago sitios web, sistemas de turnos y reservas y tiendas online para negocios. Pedí tu presupuesto por WhatsApp.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Vista previa al compartir el link (WhatsApp, LinkedIn, Workana) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Tomás Calarco · Sitios web y sistemas para negocios">
+  <meta property="og:description" content="Landings, sistemas de turnos y reservas y tiendas online para negocios. Mirá los proyectos y pedí tu presupuesto.">
+  <meta property="og:url" content="https://tomas-calarco.github.io/portfolio/">
+  <meta property="og:image" content="https://tomas-calarco.github.io/portfolio/img/barberia-oeste.webp">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Portada del sistema de turnos de Barbería Oeste.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
   <header class="header">
     <nav class="nav contenedor" aria-label="Navegación principal">
-      <a href="#inicio" class="logo">TC<span>.</span></a>
+      <a href="#inicio" class="logo" aria-label="Tomás Calarco, ir al inicio">TC<span>.</span></a>
       <button class="nav__toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
         <span></span><span></span><span></span>
       </button>
       <ul class="nav__menu" id="menu">
-        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <!-- HERO -->
     <section class="hero contenedor" id="inicio">
-      <p class="hero__saludo">Hola, soy</p>
-      <h1 class="hero__titulo">Tomás Calarco</h1>
-      <!-- TODO: confirmar el subtítulo -->
-      <p class="hero__subtitulo">Desarrollador web en formación. Armo landings y aplicaciones completas, del diseño a la base de datos: simples, rápidas y fáciles de usar.</p>
+      <p class="hero__saludo">Tomás Calarco · Desarrollador web</p>
+      <h1 class="hero__titulo">Sitios web, turnos online y tiendas para tu negocio</h1>
+      <p class="hero__subtitulo">Te armo la página para que te encuentren, un sistema para que tus clientes reserven solos o una tienda para vender online. Simple de usar para vos y para tus clientes.</p>
       <div class="hero__acciones">
-        <a href="#proyectos" class="boton">Ver proyectos</a>
-        <a href="#contacto" class="boton boton--secundario">Contactame</a>
+        <a href="https://wa.me/5491141792091?text=Hola%20Tom%C3%A1s%2C%20vi%20tu%20portafolio%20y%20quiero%20pedir%20un%20presupuesto." class="boton boton--whatsapp" target="_blank" rel="noopener">Pedí tu presupuesto por WhatsApp</a>
+        <a href="#proyectos" class="boton boton--secundario">Ver proyectos</a>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="seccion contenedor" id="servicios">
+      <h2 class="seccion__titulo">Servicios</h2>
+      <p class="seccion__intro">Tres formas de llevar tu negocio a internet. Contame qué necesitás y te paso un presupuesto sin cargo.</p>
+      <div class="servicios">
+        <article class="servicio">
+          <h3 class="servicio__titulo">Página web para tu negocio</h3>
+          <p class="servicio__para">Para locales, gastronomía y profesionales que quieren que los encuentren y les escriban.</p>
+          <ul class="servicio__lista">
+            <li>Una página clara con tus servicios, precios y horarios</li>
+            <li>Botón de WhatsApp, mapa y redes</li>
+            <li>Se ve bien en el celular y carga rápido</li>
+            <li>Publicada y lista para compartir</li>
+          </ul>
+          <a class="servicio__ejemplo" href="#proyecto-empanadas">Ver ejemplo: tienda de empanadas</a>
+        </article>
+
+        <article class="servicio">
+          <h3 class="servicio__titulo">Turnos y reservas online</h3>
+          <p class="servicio__para">Para barberías, consultorios, restaurantes y todo negocio que hoy agenda por mensaje.</p>
+          <ul class="servicio__lista">
+            <li>Tus clientes reservan solos, a cualquier hora</li>
+            <li>Mails de confirmación y link para cancelar</li>
+            <li>Panel para ver la agenda del día</li>
+            <li>Menos mensajes y menos turnos perdidos</li>
+          </ul>
+          <a class="servicio__ejemplo" href="#proyecto-barberia">Ver ejemplo: Barbería Oeste</a>
+        </article>
+
+        <article class="servicio">
+          <h3 class="servicio__titulo">Tienda online</h3>
+          <p class="servicio__para">Para marcas y emprendimientos que quieren vender sin depender solo de Instagram.</p>
+          <ul class="servicio__lista">
+            <li>Catálogo con fotos, carrito y favoritos</li>
+            <li>Pagos con Mercado Pago o transferencia</li>
+            <li>Panel para cargar productos y ver pedidos</li>
+            <li>Mail de confirmación en cada compra</li>
+          </ul>
+          <a class="servicio__ejemplo" href="#proyecto-tienda">Ver ejemplo: tomy.glow</a>
+        </article>
+      </div>
+      <p class="servicios__cta">¿No sabés cuál te conviene? <a href="https://wa.me/5491141792091?text=Hola%20Tom%C3%A1s%2C%20tengo%20un%20negocio%20y%20quiero%20consultarte%20qu%C3%A9%20me%20conviene." target="_blank" rel="noopener">Escribime y lo vemos juntos</a>.</p>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section class="seccion contenedor" id="proyectos">
+      <h2 class="seccion__titulo">Proyectos</h2>
+      <p class="seccion__intro">Demos funcionando que podés probar. Cada una resuelve un problema real de un tipo de negocio.</p>
+      <div class="proyectos">
+        <article class="tarjeta tarjeta--destacada" id="proyecto-barberia">
+          <div class="tarjeta__media">
+            <video class="tarjeta__video" controls playsinline preload="none" poster="img/barberia-oeste.webp" width="1280" height="720" aria-label="Video recorriendo el sistema de turnos de Barbería Oeste: la reserva del cliente, la agenda del barbero y el panel del dueño.">
+              <source src="video/barberia-oeste.mp4" type="video/mp4">
+              Tu navegador no puede reproducir el video. <a href="https://barberia-demo-sage.vercel.app">Probá la demo</a>.
+            </video>
+          </div>
+          <div class="tarjeta__cuerpo">
+            <span class="tarjeta__rubro">Barbería · Turnos online</span>
+            <h3 class="tarjeta__titulo">Barbería Oeste</h3>
+            <p><strong>El problema:</strong> los turnos se pedían por WhatsApp, a cualquier hora, y había que responder cada mensaje entre corte y corte.</p>
+            <p><strong>La solución:</strong> el cliente elige barbero, día y horario, y recibe un mail de confirmación con link para cancelar. Cada barbero ve su agenda actualizada y el dueño tiene un panel con cortes y facturación.</p>
+            <p class="tarjeta__nota">Demo con cuentas de prueba que se reinicia cada noche.</p>
+            <ul class="tarjeta__tags" aria-label="Tecnologías"><li>React</li><li>Node + Express</li><li>PostgreSQL</li><li>Prisma</li></ul>
+            <div class="tarjeta__links">
+              <a href="https://barberia-demo-sage.vercel.app" target="_blank" rel="noopener">Probar la demo</a>
+              <a href="https://github.com/tomas-calarco/barberia-demo" target="_blank" rel="noopener">Código</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta" id="proyecto-samot">
+          <!-- Cuando esté el video de SAMOT (cliente reservando + panel de recepción),
+               reemplazar esta imagen por un <video> igual al de la barbería. -->
+          <img class="tarjeta__imagen" src="img/samot.webp" width="800" height="500" loading="lazy" alt="Portada del sitio de SAMOT: una parrilla con fuego y el título «Fuego lento, cortes nobles».">
+          <span class="tarjeta__rubro">Restaurante · Reservas</span>
+          <h3 class="tarjeta__titulo">SAMOT · Parrilla</h3>
+          <p><strong>El problema:</strong> reservas anotadas a mano y mesas que se superponían en las noches llenas.</p>
+          <p><strong>La solución:</strong> reservas online con cupo por turno, mails de confirmación y cancelación, carta en PDF y un panel para que recepción vea las reservas del día.</p>
+          <ul class="tarjeta__tags" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Google Sheets</li></ul>
+          <div class="tarjeta__links">
+            <a href="proyectos/samot/index.html">Probar la demo</a>
+            <a href="https://github.com/tomas-calarco/portfolio/tree/main/proyectos/samot" target="_blank" rel="noopener">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta" id="proyecto-tienda">
+          <img class="tarjeta__imagen" src="img/tomy-glow.webp" width="800" height="500" loading="lazy" alt="Portada de la tienda tomy.glow: una mujer con collares dorados y el título «Joyas que guardan la luz».">
+          <span class="tarjeta__rubro">Joyería · Tienda online</span>
+          <h3 class="tarjeta__titulo">tomy.glow</h3>
+          <p><strong>El problema:</strong> vender solo por Instagram obliga a pasar precios y datos de pago uno por uno.</p>
+          <p><strong>La solución:</strong> catálogo con carrito y favoritos, pago con Mercado Pago (modo prueba) o transferencia, mail de confirmación y un panel con login para cargar productos y fotos.</p>
+          <ul class="tarjeta__tags" aria-label="Tecnologías"><li>React</li><li>Node + Express</li><li>PostgreSQL</li><li>Mercado Pago</li></ul>
+          <div class="tarjeta__links">
+            <a href="https://tienda-online-kappa-nine.vercel.app" target="_blank" rel="noopener">Probar la tienda</a>
+            <a href="https://github.com/tomas-calarco/tienda-online" target="_blank" rel="noopener">Código</a>
+          </div>
+        </article>
+
+        <article class="tarjeta" id="proyecto-empanadas">
+          <img class="tarjeta__imagen" src="img/empanadas.webp" width="800" height="500" loading="lazy" alt="Portada de la landing de la tienda de empanadas: fondo naranja, una empanada y el título «Empanadas caseras, recién horneadas».">
+          <span class="tarjeta__rubro">Gastronomía · Página web</span>
+          <h3 class="tarjeta__titulo">Tienda de empanadas</h3>
+          <p><strong>El problema:</strong> los clientes preguntaban siempre lo mismo: qué hay, cuánto sale y si está abierto.</p>
+          <p><strong>La solución:</strong> una página con el menú y los precios, aviso de "abierto ahora", mapa y el pedido armado que llega directo por WhatsApp.</p>
+          <ul class="tarjeta__tags" aria-label="Tecnologías"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="tarjeta__links">
+            <a href="proyectos/empanadas/index.html">Probar la demo</a>
+            <a href="https://github.com/tomas-calarco/portfolio/tree/main/proyectos/empanadas" target="_blank" rel="noopener">Código</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -39,80 +169,32 @@
     <section class="seccion contenedor" id="sobre-mi">
       <h2 class="seccion__titulo">Sobre mí</h2>
       <div class="sobre-mi">
-        <!-- TODO: reemplazar con tu propia bio -->
+        <!-- TODO: sumar la foto (img/tomas.webp) arriba del texto cuando esté lista. -->
         <div class="sobre-mi__texto">
-          <p>Vengo del área de ingeniería de software y estoy construyendo este portafolio para mostrar lo que voy aprendiendo. Me interesa hacer sitios claros, accesibles y que carguen rápido.</p>
-          <p>Empecé con HTML, CSS y JavaScript y hoy también armo el backend: APIs con Node y Express, bases de datos PostgreSQL, logins, pagos y mails, publicados en Vercel. Trabajo con Git todos los días.</p>
+          <p>Soy Tomás. Trabajo en el área de Tecnología Informática del Hospital Cuenca Alta Néstor Kirchner, en Cañuelas: armo reportes a partir de bases de datos para distintas áreas, doy soporte a los usuarios del sistema hospitalario PEGASUS y desarrollo herramientas web para uso interno.</p>
+          <p>Ahí aprendí que un sistema sirve cuando la gente que lo usa todos los días lo entiende sin ayuda. Eso es lo que busco en cada proyecto: sitios claros, rápidos y fáciles de manejar, para el negocio y para sus clientes.</p>
+          <p>Me encargo de todo el proceso, del diseño a la publicación, y te explico cómo usar lo que hicimos.</p>
         </div>
         <ul class="habilidades" aria-label="Tecnologías">
           <li>HTML</li>
           <li>CSS</li>
           <li>JavaScript</li>
-          <li>Git</li>
-          <li>GitHub</li>
-          <li>APIs REST</li>
           <li>React</li>
           <li>Node + Express</li>
           <li>PostgreSQL</li>
+          <li>APIs REST</li>
+          <li>SQL y reportes</li>
+          <li>Git y GitHub</li>
         </ul>
-      </div>
-    </section>
-
-    <!-- PROYECTOS -->
-    <section class="seccion contenedor" id="proyectos">
-      <h2 class="seccion__titulo">Proyectos</h2>
-      <div class="proyectos">
-        <article class="tarjeta">
-          <img class="tarjeta__imagen" src="img/barberia-oeste.webp" width="800" height="500" loading="lazy" alt="Portada de Barbería Oeste: un barbero recortando una barba con tijera y el título «Cortá cuando te queda bien».">
-          <span class="tarjeta__estado">Nuevo</span>
-          <h3 class="tarjeta__titulo">Barbería Oeste · Turnos online</h3>
-          <p>Sistema de turnos para una barbería: el cliente elige barbero, día y horario, y recibe mails de confirmación con link para cancelar. Cada barbero tiene su agenda, que se actualiza sola, y el dueño un dashboard con cortes y facturación. Demo con cuentas de prueba que se reinicia cada noche.</p>
-          <ul class="tarjeta__tags"><li>React</li><li>Node + Express</li><li>PostgreSQL</li><li>Prisma</li><li>Vercel</li></ul>
-          <div class="tarjeta__links">
-            <a href="https://barberia-demo-sage.vercel.app" target="_blank" rel="noopener">Ver demo</a>
-            <a href="https://github.com/tomas-calarco/barberia-demo" target="_blank" rel="noopener">Código</a>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <img class="tarjeta__imagen" src="img/samot.webp" width="800" height="500" loading="lazy" alt="Portada del sitio de SAMOT: una parrilla con fuego y el título «Fuego lento, cortes nobles».">
-          <h3 class="tarjeta__titulo">SAMOT · Parrilla</h3>
-          <p>Sitio para una parrilla premium: carta descargable en PDF y reservas con cupo por turno guardadas en Google Sheets, con mails de confirmación y cancelación y un panel para el personal.</p>
-          <ul class="tarjeta__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Apps Script</li></ul>
-          <div class="tarjeta__links">
-            <a href="proyectos/samot/index.html">Demo</a>
-            <a href="https://github.com/tomas-calarco/portfolio/tree/main/proyectos/samot" target="_blank" rel="noopener">Código</a>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <img class="tarjeta__imagen" src="img/empanadas.webp" width="800" height="500" loading="lazy" alt="Portada de la landing de la tienda de empanadas: fondo naranja, una empanada y el título «Empanadas caseras, recién horneadas».">
-          <h3 class="tarjeta__titulo">Tienda de empanadas</h3>
-          <p>Landing para un local de comida: menú con precios, horarios con "abierto ahora", mapa y pedidos armados por WhatsApp.</p>
-          <ul class="tarjeta__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <div class="tarjeta__links">
-            <a href="proyectos/empanadas/index.html">Demo</a>
-            <a href="https://github.com/tomas-calarco/portfolio/tree/main/proyectos/empanadas" target="_blank" rel="noopener">Código</a>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <img class="tarjeta__imagen" src="img/tomy-glow.webp" width="800" height="500" loading="lazy" alt="Portada de la tienda tomy.glow: una mujer con collares dorados y el título «Joyas que guardan la luz».">
-          <h3 class="tarjeta__titulo">tomy.glow · Tienda online</h3>
-          <p>Tienda de joyas de oro y plata con catálogo, favoritos y carrito. Tiene panel de administración con login, pagos con Mercado Pago (modo prueba) o transferencia, mails de confirmación, subida de fotos de productos y tests automáticos.</p>
-          <ul class="tarjeta__tags"><li>React</li><li>Node + Express</li><li>PostgreSQL</li><li>Mercado Pago</li><li>Playwright</li></ul>
-          <div class="tarjeta__links">
-            <a href="https://tienda-online-kappa-nine.vercel.app" target="_blank" rel="noopener">Ver tienda</a>
-            <a href="https://github.com/tomas-calarco/tienda-online" target="_blank" rel="noopener">Código</a>
-          </div>
-        </article>
       </div>
     </section>
 
     <!-- CONTACTO -->
     <section class="seccion contenedor" id="contacto">
       <h2 class="seccion__titulo">Contacto</h2>
-      <p class="seccion__intro">¿Tenés una idea o una propuesta? Escribime y te respondo a la brevedad.</p>
+      <p class="seccion__intro">Contame de tu negocio y qué necesitás. Por WhatsApp te respondo más rápido.</p>
+      <a href="https://wa.me/5491141792091?text=Hola%20Tom%C3%A1s%2C%20vi%20tu%20portafolio%20y%20quiero%20pedir%20un%20presupuesto." class="boton boton--whatsapp contacto__whatsapp" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+      <p class="contacto__o">O dejame un mensaje y te respondo por mail:</p>
       <!-- Formspree: los mensajes de este formulario llegan a tu email (formulario xyewqqzv). -->
       <form class="formulario" id="form-contacto" action="https://formspree.io/f/xyewqqzv" method="POST">
         <div class="campo">
@@ -124,7 +206,7 @@
           <input type="email" id="email" name="email" autocomplete="email" required>
         </div>
         <div class="campo">
-          <label for="mensaje">Mensaje</label>
+          <label for="mensaje">¿Qué necesitás?</label>
           <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
         </div>
         <button type="submit" class="boton">Enviar mensaje</button>
@@ -135,13 +217,22 @@
 
   <footer class="footer">
     <div class="contenedor footer__contenido">
-      <p>© <span id="anio"></span> Tomás Calarco</p>
+      <p>© <span id="anio"></span> Tomás Calarco · Disponible para nuevos proyectos</p>
       <ul class="footer__links">
+        <li><a href="https://wa.me/5491141792091" target="_blank" rel="noopener">WhatsApp</a></li>
         <li><a href="https://github.com/tomas-calarco" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://www.linkedin.com/in/tom%C3%A1s-calarco-750513270/" target="_blank" rel="noopener">LinkedIn</a></li>
       </ul>
     </div>
   </footer>
+
+  <!-- Botón fijo de WhatsApp -->
+  <a class="whatsapp-flotante" href="https://wa.me/5491141792091?text=Hola%20Tom%C3%A1s%2C%20vi%20tu%20portafolio%20y%20quiero%20pedir%20un%20presupuesto." target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/>
+    </svg>
+    <span class="whatsapp-flotante__texto">WhatsApp</span>
+  </a>
 
   <script src="js/main.js"></script>
 </body>
