@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propiedad · Ochava Propiedades</title>
+  <meta name="description" content="Fotos, plano y medidas de la propiedad. Consultá por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Ochava Propiedades · Ficha de la propiedad">
+  <meta property="og:description" content="Fotos, plano con medidas y consulta por WhatsApp.">
+  <meta property="og:image" content="https://tomas-calarco.github.io/portfolio/proyectos/inmobiliaria/img/casa-castelar-arias-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Frente de una casa con patio y reposeras.">
+  <meta name="theme-color" content="#1b4f9c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%231b4f9c' d='M2 2h28v18L20 30H2z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="index.html" aria-label="Ochava Propiedades, inicio">Ochava</a>
+      <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="index.html">Propiedades</a>
+        <a href="index.html?favoritos=1">Favoritos <span class="menu__cantidad" data-favoritos hidden></span></a>
+        <a href="index.html#tasacion">Tasación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor">
+      <a class="volver" id="volver" href="index.html">Volver a las propiedades</a>
+      <noscript><p class="vacio">Para ver la propiedad hace falta activar JavaScript. También podés escribirnos: los datos de contacto están abajo.</p></noscript>
+
+      <div class="vacio" id="no-encontrada" hidden>
+        <h1>No encontramos esa propiedad</h1>
+        <p>Puede que ya no esté publicada o que el link esté incompleto.</p>
+        <a class="boton boton--secundario" href="index.html">Ver todas las propiedades</a>
+      </div>
+
+      <article id="ficha" hidden>
+        <header class="ficha__titulo">
+          <span class="operacion" id="operacion"></span>
+          <h1 id="titulo"></h1>
+          <p id="ubicacion"></p>
+        </header>
+        <div class="ficha">
+          <div class="ficha__fotos" id="fotos"></div>
+          <div class="ficha__datos">
+            <div>
+              <p class="precio precio--grande" data-precio></p>
+              <p class="nota" id="expensas"></p>
+            </div>
+            <p id="descripcion"></p>
+            <dl class="datos" id="datos"></dl>
+            <a class="boton boton--principal" data-consultar target="_blank" rel="noopener" href="https://wa.me/5491100000000">Consultar por WhatsApp</a>
+          </div>
+          <section class="ficha__plano" aria-labelledby="titulo-plano">
+            <h2 id="titulo-plano">Plano</h2>
+            <figure>
+              <div id="plano"></div>
+              <figcaption class="nota">Fotos y plano ilustrativos, sin escala exacta.</figcaption>
+            </figure>
+            <dl class="datos datos--columnas" id="medidas"></dl>
+          </section>
+        </div>
+        <section class="parecidas" aria-labelledby="titulo-parecidas">
+          <h2 id="titulo-parecidas"></h2>
+          <ul class="grilla" id="parecidas"></ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="pie" id="contacto">
+    <div class="contenedor pie__columnas">
+      <div>
+        <h2>Contacto</h2>
+        <!-- PLACEHOLDER: estos datos se repiten en js/datos.js -->
+        <p><a data-whatsapp href="https://wa.me/5491100000000">WhatsApp <span data-telefono>+54 9 11 0000-0000</span></a></p>
+        <p><a data-email href="mailto:hola@ochava.example">hola@ochava.example</a></p>
+      </div>
+      <div>
+        <h2>Oficina</h2>
+        <p data-direccion>Av. Arias 0000, Castelar</p>
+        <div data-horarios>
+          <p>Lunes a viernes, de 9 a 18</p>
+          <p>Sábados, de 9 a 13</p>
+        </div>
+      </div>
+      <p class="pie__aviso">Sitio de demostración. El negocio y las propiedades son inventados.</p>
+    </div>
+  </footer>
+
+  <!-- En celular, el precio y la consulta quedan siempre a mano. -->
+  <div class="barra" id="barra" hidden>
+    <p class="precio" data-precio></p>
+    <a class="boton boton--principal" data-consultar target="_blank" rel="noopener" href="https://wa.me/5491100000000">Consultar</a>
+  </div>
+
+  <script src="js/datos.js"></script>
+  <script src="js/planos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/propiedad.js"></script>
+</body>
+</html>
