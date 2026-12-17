@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ochava Propiedades · Casas y departamentos en zona oeste</title>
+  <meta name="description" content="Casas, departamentos, PH y lotes en venta y alquiler en Castelar, Morón, Ituzaingó y Haedo. Mirá el plano de cada propiedad y consultá por WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Ochava Propiedades · Casas y departamentos en zona oeste">
+  <meta property="og:description" content="Casas, departamentos, PH y lotes en venta y alquiler en zona oeste, con el plano de cada propiedad.">
+  <meta property="og:image" content="https://tomas-calarco.github.io/portfolio/proyectos/inmobiliaria/img/casa-castelar-arias-1.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Frente de una casa con patio y reposeras.">
+  <meta name="theme-color" content="#1b4f9c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%231b4f9c' d='M2 2h28v18L20 30H2z'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <noscript><style>.grilla--cargando { min-height: 0; }</style></noscript>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera__fila">
+      <a class="logo" href="index.html" aria-label="Ochava Propiedades, inicio">Ochava</a>
+      <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav id="menu" class="menu" aria-label="Principal">
+        <a href="index.html">Propiedades</a>
+        <a href="index.html?favoritos=1">Favoritos <span class="menu__cantidad" data-favoritos hidden></span></a>
+        <a href="#tasacion">Tasación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor portada">
+      <div class="medido">
+        <h1 id="titulo">Casas y departamentos en zona oeste</h1>
+        <div class="cota" aria-hidden="true"></div>
+      </div>
+      <p id="bajada">Venta y alquiler en Castelar, Morón, Ituzaingó y Haedo.</p>
+    </div>
+
+    <form class="buscador" id="buscador" role="search" aria-label="Buscar propiedades">
+      <div class="contenedor buscador__campos">
+        <fieldset class="opciones">
+          <legend>Operación</legend>
+          <div class="opciones__fila">
+            <label><input type="radio" name="operacion" value="venta" checked><span>Venta</span></label>
+            <label><input type="radio" name="operacion" value="alquiler"><span>Alquiler</span></label>
+          </div>
+        </fieldset>
+        <div class="campo">
+          <label for="zona">Zona</label>
+          <select id="zona" name="zona"><option value="">Todas</option></select>
+        </div>
+        <button class="boton boton--secundario buscador__mas" type="button" aria-expanded="false" aria-controls="mas-filtros">Más filtros</button>
+        <div class="buscador__extra" id="mas-filtros">
+          <div class="campo">
+            <label for="tipo">Tipo</label>
+            <select id="tipo" name="tipo"><option value="">Todos</option></select>
+          </div>
+          <div class="campo">
+            <label for="precio" id="etiqueta-precio">Precio máximo</label>
+            <select id="precio" name="precio"></select>
+          </div>
+          <div class="campo">
+            <label for="ambientes">Ambientes</label>
+            <select id="ambientes" name="ambientes">
+              <option value="">Todos</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4 o más</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <section class="contenedor resultados" aria-labelledby="cantidad">
+      <div class="resultados__barra">
+        <h2 id="cantidad" tabindex="-1" aria-live="polite"></h2>
+        <button class="boton-texto" id="limpiar" type="button" hidden>Limpiar filtros</button>
+        <div class="campo campo--linea" id="campo-orden">
+          <label for="orden">Ordenar por</label>
+          <select id="orden" name="orden" form="buscador">
+            <option value="">Menor precio</option>
+            <option value="mayor">Mayor precio</option>
+          </select>
+        </div>
+      </div>
+      <div class="vacio" id="vacio" hidden></div>
+      <ul class="grilla grilla--cargando" id="lista"></ul>
+      <p class="nota">Fotos y planos ilustrativos.</p>
+      <noscript><p class="vacio">Para ver las propiedades hace falta activar JavaScript. También podés escribirnos: los datos de contacto están abajo.</p></noscript>
+    </section>
+
+    <section class="tasacion" id="tasacion" aria-labelledby="titulo-tasacion">
+      <div class="contenedor tasacion__columnas">
+        <div class="tasacion__texto">
+          <h2 id="titulo-tasacion">¿Cuánto vale tu propiedad?</h2>
+          <p>Contanos qué tenés y coordinamos una visita para tasarla.</p>
+        </div>
+        <form id="form-tasacion">
+          <div class="campo">
+            <label for="t-nombre">Tu nombre</label>
+            <input id="t-nombre" name="nombre" autocomplete="name" maxlength="60" required aria-describedby="error-nombre">
+            <p class="error" id="error-nombre"></p>
+          </div>
+          <div class="campo">
+            <label for="t-tipo">Tipo de propiedad</label>
+            <select id="t-tipo" name="tipo" required aria-describedby="error-tipo">
+              <option value="">Elegí una opción</option>
+              <option>Casa</option>
+              <option>Departamento</option>
+              <option>PH</option>
+              <option>Lote</option>
+              <option>Local</option>
+            </select>
+            <p class="error" id="error-tipo"></p>
+          </div>
+          <div class="campo">
+            <label for="t-zona">Zona</label>
+            <select id="t-zona" name="zona" required aria-describedby="error-zona">
+              <option value="">Elegí una opción</option>
+              <option>Castelar</option>
+              <option>Haedo</option>
+              <option>Ituzaingó</option>
+              <option>Morón</option>
+              <option>Otra</option>
+            </select>
+            <p class="error" id="error-zona"></p>
+          </div>
+          <div class="campo">
+            <label for="t-metros">Metros cuadrados (opcional)</label>
+            <input id="t-metros" name="metros" inputmode="numeric" maxlength="6" aria-describedby="error-metros">
+            <p class="error" id="error-metros"></p>
+          </div>
+          <button class="boton boton--principal" type="submit">Pedir tasación por WhatsApp</button>
+          <p class="ayuda">Se abre WhatsApp con el mensaje escrito. Este sitio no guarda tus datos.</p>
+          <p class="ayuda" id="aviso-tasacion" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie" id="contacto">
+    <div class="contenedor pie__columnas">
+      <div>
+        <h2>Contacto</h2>
+        <!-- PLACEHOLDER: estos datos se repiten en js/datos.js -->
+        <p><a data-whatsapp href="https://wa.me/5491100000000">WhatsApp <span data-telefono>+54 9 11 0000-0000</span></a></p>
+        <p><a data-email href="mailto:hola@ochava.example">hola@ochava.example</a></p>
+      </div>
+      <div>
+        <h2>Oficina</h2>
+        <p data-direccion>Av. Arias 0000, Castelar</p>
+        <div data-horarios>
+          <p>Lunes a viernes, de 9 a 18</p>
+          <p>Sábados, de 9 a 13</p>
+        </div>
+      </div>
+      <p class="pie__aviso">Sitio de demostración. El negocio y las propiedades son inventados.</p>
+    </div>
+  </footer>
+
+  <script src="js/datos.js"></script>
+  <script src="js/planos.js"></script>
+  <script src="js/comun.js"></script>
+  <script src="js/inicio.js"></script>
+  <script src="js/tasacion.js"></script>
+</body>
+</html>
